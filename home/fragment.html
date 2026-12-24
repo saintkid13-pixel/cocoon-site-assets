@@ -54,6 +54,7 @@ h1,h2,h3{line-height:1.08;margin:0}
 .sunnow{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;border:1px solid rgba(253,251,245,.45);border-radius:999px;padding:8px 16px;background:rgba(0,0,0,.28);margin-bottom:22px}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--sand);box-shadow:0 0 0 4px rgba(189,167,121,.3)}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.ctacol{display:inline-flex;flex-direction:column;align-items:stretch;max-width:100%}.ctacol .ctas .btn{flex:1}.ctacol .bar{grid-template-columns:minmax(0,1fr) auto}
 .bar{margin-top:26px;display:inline-grid;grid-template-columns:auto auto;gap:6px;background:rgba(253,251,245,.97);color:var(--ink);border-radius:999px;padding:6px 6px 6px 24px;align-items:center;box-shadow:0 14px 38px rgba(0,0,0,.32)}
 .bar label{display:flex;flex-direction:column;justify-content:center;padding:0 14px 0 0;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7a6a4c;gap:1px;line-height:1.1}
 .bar input{font:500 16px var(--fb),sans-serif;border:0;background:transparent;color:var(--ink);padding:0;min-height:24px;width:156px;cursor:pointer}
@@ -363,6 +364,7 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=hi] h1,html[lang=hi
   <div class="sunnow"><span class="dot" aria-hidden="true"></span><span><span data-i="sunl">Sunset today at about </span><strong id="sunToday">18:00</strong><span data-i="sunr"> &middot; Koh Samui</span></span></div>
   <h1 data-i="h1">Dinner above the Gulf of Siam</h1>
   <p class="sub" data-i="sub">Thai and European flavours at the best viewpoint on Koh Samui. Come for the sunset, stay for the evening.</p>
+  <div class="ctacol">
   <div class="ctas">
    <button class="btn btn-primary" data-open="book" data-i="res">Reserve a table</button>
    <a class="btn btn-ghost" href="https://wa.me/66935861777" rel="noopener" data-i="wa">Ask on WhatsApp</a>
@@ -371,6 +373,7 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=hi] h1,html[lang=hi
    <label data-i="date">Date<input type="date" id="barDate" required></label>
    <button class="btn btn-dark" type="submit" data-i="check">Check availability</button>
   </form>
+  </div>
  </div>
   <button class="vpause" id="vpause" aria-label="Pause video" aria-pressed="false">&#10074;&#10074;</button>
  </div>
