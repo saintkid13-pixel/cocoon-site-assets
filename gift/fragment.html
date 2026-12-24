@@ -1,0 +1,606 @@
+<!-- CC gift v1 -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=DM+Sans:opsz,wght@9..40,400..700&family=Jost:wght@400..700&family=Lora:wght@400..700&family=Manrope:wght@400..700&family=Noto+Sans+Hebrew:wght@400..700&family=Noto+Serif+Hebrew:wght@400..700&family=Noto+Sans+Arabic:wght@400..700&family=Noto+Naskh+Arabic:wght@400..700&family=Noto+Sans+Devanagari:wght@400..700&family=Noto+Serif+Devanagari:wght@400..700&family=Noto+Sans+SC:wght@400..700&family=Noto+Serif+SC:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--fh:"Fraunces";--fb:"DM Sans";--fbtn:"Jost";--cream:#FDFBF5;--ink:#332F1B;--ink2:#2a2716;--timber:#6A4531;--moss:#7E783A;--sand:#BDA779;--amber:#BDA779;--amber-d:#6A4531;--line:rgba(253,251,245,.22);--max:1240px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--fb),system-ui,-apple-system,Segoe UI,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;font-size:17px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.ti b,.score b,.tile .cap b,.cu h3{font-family:var(--fh),Georgia,serif;font-weight:500;letter-spacing:-.012em;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 96}
+h1,h2,h3{line-height:1.08;margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.eyebrow{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--amber-d)}
+.dark .eyebrow,.hero .eyebrow,.timberbg .eyebrow{color:var(--sand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid transparent;font:500 14px/1 var(--fbtn),sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:transform .15s,background .2s,color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.nav a:focus-visible,.pill:focus-visible,select:focus-visible,input:focus-visible,.slot:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.btn-primary{background:var(--cream);color:var(--timber)}
+.btn-primary:hover{background:#fff}
+.btn-dark{background:var(--timber);color:var(--cream)}
+.btn-dark:hover{background:#4d3223}
+.btn-ghost{border-color:rgba(248,241,228,.55);color:var(--cream);background:rgba(0,0,0,.18)}
+.btn-ghost:hover{background:rgba(0,0,0,.35)}
+.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-line:hover{background:var(--ink);color:var(--cream)}
+
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s}
+.hdr{background:var(--timber);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.hdr .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.hdr .logo img{height:34px;width:auto}
+.nav{display:flex;gap:26px;margin-left:auto;align-items:center}
+.nav a{color:var(--cream);text-decoration:none;font-size:15px;opacity:.92}
+.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.nav .ny{border:1px solid rgba(253,251,245,.6);border-radius:999px;padding:7px 14px;opacity:1}.nav .ny:hover{background:var(--cream);color:var(--timber);text-decoration:none}
+.hdr .btn{min-height:42px;padding:0 20px;font-size:15px}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:10px;width:46px;height:46px;color:var(--cream);cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:var(--cream);margin:5px auto}
+.drawer{position:fixed;inset:0;background:rgba(20,15,11,.97);z-index:70;display:none;flex-direction:column;padding:96px 28px 28px;gap:6px}
+.drawer.open{display:flex}
+.drawer a.l{color:var(--cream);text-decoration:none;font-size:26px;padding:12px 0;border-bottom:1px solid var(--line)}
+.drawer .x{position:absolute;top:18px;right:20px;background:none;border:1px solid var(--line);color:var(--cream);width:46px;height:46px;border-radius:10px;font-size:22px;cursor:pointer}
+
+/* hero */
+.hero{position:relative;background:var(--timber);padding:90px 14px 14px;color:var(--cream)}
+.hero .frame{position:relative;border-radius:30px;overflow:hidden;min-height:calc(100svh - 176px);display:flex;align-items:flex-end;isolation:isolate}
+.hero .frame>img.bg,.hero .frame>video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2}
+.hero .frame::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(30,22,10,.55) 0%,rgba(30,22,10,.18) 62%,rgba(30,22,10,.05) 100%),linear-gradient(180deg,rgba(30,22,10,.4) 0%,rgba(30,22,10,.1) 30%,rgba(30,22,10,.2) 52%,rgba(30,22,10,.82) 100%)}
+.hero h1,.hero .sub{text-shadow:0 2px 24px rgba(20,14,6,.45)}
+.hero .inner{width:100%;padding-bottom:40px;padding-top:110px}
+.hero h1{font-size:clamp(42px,6.6vw,92px);max-width:13ch;font-weight:400}
+.hero .sub{font-size:clamp(17px,1.7vw,21px);max-width:44ch;margin:18px 0 28px;opacity:.95}
+.sunnow{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;border:1px solid rgba(253,251,245,.45);border-radius:999px;padding:8px 16px;background:rgba(0,0,0,.28);margin-bottom:22px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--sand);box-shadow:0 0 0 4px rgba(189,167,121,.3)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.bar{margin-top:26px;display:inline-grid;grid-template-columns:auto auto;gap:6px;background:rgba(253,251,245,.97);color:var(--ink);border-radius:999px;padding:6px 6px 6px 24px;align-items:center;box-shadow:0 14px 38px rgba(0,0,0,.32)}
+.bar label{display:flex;flex-direction:column;justify-content:center;padding:0 14px 0 0;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7a6a4c;gap:1px;line-height:1.1}
+.bar input{font:500 16px var(--fb),sans-serif;border:0;background:transparent;color:var(--ink);padding:0;min-height:24px;width:156px;cursor:pointer}
+.bar input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.75}
+.bar .btn{min-height:46px;border-radius:999px;padding:0 8px 0 22px;font-size:13px;gap:12px;background:var(--timber);color:var(--cream);box-shadow:0 6px 16px rgba(106,69,49,.35);transition:background .25s,transform .25s,box-shadow .25s}
+.bar .btn::after{content:"\2192";display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sand);color:var(--ink);font-size:16px;letter-spacing:0;transition:transform .25s}
+.bar .btn:hover{background:#4d3223;transform:translateY(-1px);box-shadow:0 10px 22px rgba(106,69,49,.45)}
+.bar .btn:hover::after{transform:translateX(3px)}
+.vslot{position:absolute;right:18px;bottom:18px;background:rgba(0,0,0,.45);color:var(--cream);border:1px solid rgba(253,251,245,.4);border-radius:999px;padding:6px 14px;font-size:12.5px}
+
+/* trust */
+.trust{background:var(--timber);color:var(--cream);border-top:1px solid rgba(253,251,245,.15)}
+.trust .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:22px 22px;padding-top:28px;padding-bottom:28px;align-items:center}
+.ti span{max-width:none}
+.ti{min-width:0}
+@media(max-width:1180px){.trust .wrap{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.trust .wrap{grid-template-columns:1fr;gap:16px}.ti img.aw.lla{width:100px;height:auto;background:#fff;border-radius:10px;padding:4px 6px;margin:0}
+.ti img.aw.tc{width:56px;margin:0}
+.ti img.aw.ta{width:56px;margin:0}
+.ti img.aw{width:64px;height:auto;flex:none;margin:-8px -10px -8px 0}
+.ti span.sub{font-size:12px}}
+.ti{display:flex;align-items:center;gap:14px}
+.ti b{font-size:30px;font-weight:500;letter-spacing:-.02em}
+.ti span{font-size:14px;line-height:1.3;opacity:.82;max-width:22ch}
+.ti span.sub{font-size:12.5px;opacity:.65;margin-top:2px}
+.stars{color:var(--amber);letter-spacing:2px;font-size:15px}
+.ti .ic{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--amber);font-size:13px;font-weight:600}
+
+/* sections */
+section{position:relative}
+.sec{padding:104px 0}
+.sec h2{font-size:clamp(32px,4.4vw,58px);max-width:18ch}
+.lead{font-size:19px;max-width:52ch;margin:18px 0 0;color:#4a4128}
+.dark{background:var(--ink);color:var(--cream)}
+.sandbg{background:var(--sand);color:var(--ink)}.sandbg .eyebrow{color:var(--timber)}.sandbg .lead{color:#3d3720}.sandbg .vc h3{color:var(--timber)}.sandbg .vc,.sandbg .visit{border-color:rgba(51,47,27,.28)}.sandbg .vc a{color:var(--ink)}.sandbg .vc small{opacity:.8}.sandbg .btn-line{border-color:var(--ink);color:var(--ink)}.sandbg .btn-line:hover{background:var(--ink);color:var(--cream)}
+.timberbg{background:var(--timber);color:var(--cream)}.timberbg .lead{color:rgba(253,251,245,.85)}
+.dark .lead{color:rgba(248,241,228,.78)}
+
+/* sunset */
+.sun3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.tile{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;color:var(--cream);isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}
+.tile:hover img{transform:scale(1.04)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.78))}
+.tile .cap{position:absolute;left:22px;right:22px;bottom:20px}
+.tile .cap small{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+.tile .cap b{font-size:24px;font-weight:500;display:block;line-height:1.15}
+.tile .cap p{margin:6px 0 0;font-size:15px;opacity:.9}
+.tip{margin-top:30px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+.tipbox{border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.tipbox h3{font-size:22px;margin-bottom:8px}
+.tipbox p{margin:0;opacity:.85;font-size:16px}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px 10px;margin-top:14px}
+.months div{font-size:14px;border-top:1px solid var(--line);padding-top:8px}
+.months b{display:block;font-weight:500;font-size:17px}
+.months em{font-style:normal;opacity:.6;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.months .cur b{color:var(--amber)}
+
+/* dishes */
+.dish{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.dish figure{margin:0}
+.dish .ph{border-radius:16px;overflow:hidden;aspect-ratio:1/1}
+.dish img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.dish figure:hover img{transform:scale(1.05)}
+.dish figcaption{padding:10px 2px 0;font-size:15.5px;font-weight:500}
+.dish figcaption span{display:block;font-weight:400;font-size:14px;color:#5a4a2e}
+.dnote{margin-top:26px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid rgba(51,47,27,.18);padding-top:22px}
+.dnote p{margin:0;max-width:60ch;color:#4a4128}
+
+/* visit */
+.visit{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line)}
+.vc{padding:28px 28px 28px 0;border-bottom:1px solid var(--line)}
+.vc:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid var(--line)}
+.vc h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:500;margin-bottom:12px}
+.vc p{margin:0 0 6px;font-size:17px}
+.vc small{display:block;opacity:.65;font-size:14px;margin-top:6px}
+.vc a{color:var(--cream);text-underline-offset:4px}
+.todo{background:#f6d77a;color:#3b2a00;border-radius:6px;padding:1px 8px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.map{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+
+/* reviews */
+.rev{display:grid;grid-template-columns:.8fr 1.6fr;gap:44px;align-items:start;margin-top:40px}
+.score{border:1px solid rgba(51,47,27,.18);border-radius:20px;padding:30px}
+.score b{font-size:78px;font-weight:500;letter-spacing:-.04em;line-height:1}
+.score .stars{display:block;margin:8px 0 6px;font-size:20px}
+.score p{margin:0;color:#4a4128;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:1px solid rgba(51,47,27,.25);border-radius:999px;padding:6px 14px;font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{margin:0;border:1px solid rgba(106,69,49,.22);border-radius:16px;padding:24px;min-height:210px;display:flex;flex-direction:column;justify-content:flex-start;gap:14px;background:#fff}
+.card .stars{font-size:14px}
+.card blockquote{margin:0}
+.card .q{font-size:16.5px;line-height:1.55;color:#4a4128}
+.card .by{font-size:14px;color:#5a4a2e;margin-top:auto;padding-top:6px}
+
+/* occasions */
+.occ{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.occ .ph{border-radius:22px;overflow:hidden;aspect-ratio:5/4}
+.occ .ph img{width:100%;height:100%;object-fit:cover}
+.olist{list-style:none;padding:0;margin:26px 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.olist li{border:1px solid rgba(253,251,245,.3);border-radius:14px;padding:14px 16px;font-size:16.5px}
+.olist li.ny a{color:var(--sand);text-decoration:none;font-weight:500}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:36px}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+
+/* final */
+.final{position:relative;color:var(--cream);text-align:center;isolation:isolate;padding:130px 0}
+.final>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.final::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(30,22,10,.62)}
+.final h2{margin:0 auto;max-width:16ch;font-size:clamp(34px,5vw,64px)}
+.final p{max-width:46ch;margin:18px auto 30px;font-size:19px;opacity:.92}
+.final .ctas{justify-content:center}
+footer{background:#26230f;color:rgba(248,241,228,.78);padding:56px 0 110px;font-size:15.5px}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:34px}
+footer img{height:40px;margin-bottom:14px}
+footer h4{margin:0 0 10px;font-weight:500;color:var(--cream);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+footer p{margin:0 0 4px}
+footer a{text-underline-offset:4px}
+
+/* sticky mobile bar */
+.mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(38,35,15,.97);backdrop-filter:blur(10px);padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:10px;border-top:1px solid var(--line)}
+.mbar .btn{flex:1;min-height:50px}
+
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(10,7,5,.72);z-index:90;display:none;align-items:center;justify-content:center;padding:18px}
+.ov.open{display:flex}
+.dlg{background:var(--cream);color:var(--ink);border-radius:22px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:30px 30px 26px;position:relative}
+.dlg h3{font-size:30px;margin-bottom:4px}
+.dlg .x{position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(51,47,27,.25);background:none;font-size:20px;cursor:pointer}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 10px}
+.row label,.fld{display:flex;flex-direction:column;gap:5px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5a4a2e}
+.row input,.row select,.fld input{font:500 17px var(--fb),sans-serif;border:1px solid rgba(51,47,27,.3);border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink);min-height:48px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 18px}
+.slot{border:1px solid rgba(51,47,27,.3);background:#fff;border-radius:12px;min-height:50px;font:500 16px var(--fb),sans-serif;cursor:pointer;color:var(--ink);position:relative}
+.slot[aria-pressed="true"]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.slot[disabled]{opacity:.38;text-decoration:line-through;cursor:not-allowed}
+.slot small{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-d);font-weight:600;margin-top:-2px}
+.slot[aria-pressed="true"] small{color:var(--amber)}
+.legend{font-size:14px;color:#5a4a2e;margin:0 0 14px}
+.demo{background:#f6d77a;color:#3b2a00;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+.sum{background:#fff;border-radius:14px;padding:16px 18px;margin:16px 0;font-size:17px}
+.dlg .btn{width:100%}
+.dlg.rp{width:min(900px,100%);height:min(780px,calc(100dvh - 76px));max-height:none;padding:0;overflow:hidden;background:#fff;margin-top:38px}
+.dlg.rp [hidden]{display:none!important}
+.dlg.rp iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.rpx{position:absolute;top:10px;right:14px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid rgba(253,251,245,.45);background:rgba(10,7,5,.5);color:var(--cream);font-size:22px;line-height:1;cursor:pointer}
+.rpfail{padding:34px 30px;max-width:520px}.rpfail p{margin:10px 0 18px;color:#5a4a2e}
+@media (max-width:940px){.ov{padding:0}.dlg.rp{width:100%;height:calc(100dvh - 48px);margin-top:48px;border-radius:18px 18px 0 0}.rpx{top:4px;right:8px}}
+
+/* review overlay */
+.note{display:none;position:absolute;z-index:40;left:16px;top:14px;max-width:min(520px,calc(100% - 32px));background:#f6d77a;color:#3b2a00;font-size:13.5px;line-height:1.35;padding:7px 12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.3);font-weight:500}
+.note b{background:#3b2a00;color:#f6d77a;border-radius:50%;display:inline-grid;place-items:center;width:20px;height:20px;font-size:12px;margin-right:7px}
+body.review .note{display:block}
+.trust .note{top:auto;bottom:10px}
+body.review .trust{padding-bottom:58px}
+body.review .sec{padding-top:140px}
+body.review .final{padding-top:170px}
+.rtoggle{position:fixed;left:16px;bottom:78px;z-index:80;background:#f6d77a;color:#3b2a00;border:0;border-radius:999px;padding:12px 18px;font:600 14px var(--fb),sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.banner{position:fixed;top:0;left:0;right:0;z-index:100;background:#f6d77a;color:#3b2a00;text-align:center;font-size:13.5px;font-weight:600;padding:6px 14px;display:none}
+body.review .banner{display:block}
+body.review .hdr{top:30px}
+
+@media (max-width:1000px){
+ .nav,.hdr>.wrap>.btn{display:none}.burger{display:block}
+ .sec{padding:76px 0}
+ .sun3{grid-template-columns:1fr;gap:14px}.tile{aspect-ratio:16/11}
+ .tip,.rev,.occ{grid-template-columns:1fr;gap:26px}
+ .dish{grid-template-columns:repeat(2,1fr)}
+ .visit{grid-template-columns:1fr}.vc,.vc:not(:nth-child(3n+1)){padding:22px 0;border-left:0}
+ .cards{grid-template-columns:1fr}
+ .gal{grid-template-columns:repeat(3,1fr)}
+ footer .wrap{grid-template-columns:1fr 1fr}
+ .months{grid-template-columns:repeat(4,1fr)}
+ .mbar{display:flex}
+ .rtoggle{bottom:84px}
+}
+@media (max-width:640px){
+ body.review .hdr{top:44px}
+ .btn{white-space:nowrap;padding:0 18px}
+ .banner{font-size:12px}
+ body{font-size:16.5px}.wrap{padding:0 20px}
+ .hero .inner{padding-bottom:28px}
+ .bar{padding:5px 5px 5px 18px;max-width:100%}
+ .bar label{padding-right:8px}
+ .bar input{width:106px;font-size:14.5px}
+ .bar input::-webkit-calendar-picker-indicator{display:none}
+ .bar{grid-template-columns:minmax(0,1fr) auto}
+ .bar .btn{padding:0 6px 0 14px;gap:7px;font-size:11px;letter-spacing:.04em;min-height:44px}
+ .bar .btn::after{width:28px;height:28px;font-size:14px}
+ .ctas .btn{flex:1}
+ .olist{grid-template-columns:1fr}
+ .slots{grid-template-columns:repeat(3,1fr)}
+ .row{grid-template-columns:1fr}
+ .ti b{font-size:26px}
+ .gal{grid-template-columns:repeat(2,1fr)}
+ footer .wrap{grid-template-columns:1fr}
+ .months{grid-template-columns:repeat(3,1fr)}
+}
+
+/* coming up */
+.cu{padding:44px 0 56px;background:var(--sand)}
+.cuc{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;background:linear-gradient(90deg,rgba(22,15,9,.93) 0%,rgba(22,15,9,.78) 40%,rgba(22,15,9,.55) 78%,rgba(22,15,9,.62) 100%),#160f09 url(https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@PLACEHOLDER/gift/img/fireworks.jpg) 50% 22%/cover no-repeat;color:var(--cream);border-radius:30px;padding:56px 52px;overflow:hidden;isolation:isolate;box-shadow:0 18px 44px rgba(51,47,27,.28)}
+.cuc .wm{display:none}
+.cuc .tag{display:inline-block;background:rgba(22,15,9,.45);border:1px solid rgba(253,251,245,.55);border-radius:999px;padding:6px 14px;font:500 12.5px var(--fbtn);letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+.cuc h3{font-size:clamp(34px,4.6vw,64px);line-height:1.04;font-weight:400}
+.cuc p{margin:14px 0 0;max-width:44ch;font-size:18px;opacity:.9}
+.cuc .d{text-align:right}
+.cuc .d b{text-shadow:0 2px 18px rgba(0,0,0,.55);display:block;font:400 clamp(64px,8vw,120px)/.9 var(--fh),serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;color:var(--sand)}
+.cuc .d span.m{text-shadow:0 1px 12px rgba(0,0,0,.7);display:block;font:500 15px var(--fbtn);letter-spacing:.16em;text-transform:uppercase;margin:8px 0 20px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split .ph{border-radius:26px;overflow:hidden;aspect-ratio:4/5;max-height:640px}
+.split .ph img{width:100%;height:100%;object-fit:cover}
+.split h2{max-width:14ch}
+.split .btn{margin-top:26px}
+.promo{position:fixed;left:0;right:0;bottom:0;z-index:56;background:var(--ink);color:var(--cream);display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 54px 10px 18px;border-top:2px solid var(--sand);font:500 13.5px var(--fbtn);letter-spacing:.12em;text-transform:uppercase}
+.promo b{color:var(--sand);font-weight:600}
+.promo .btn{min-height:38px;padding:0 18px;font-size:12.5px;background:var(--sand);color:var(--ink)}
+.promo .pc{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(253,251,245,.35);background:none;color:var(--cream);font-size:20px;cursor:pointer}
+.promo.off{display:none}
+.wa{position:fixed;right:16px;bottom:84px;z-index:57;width:56px;height:56px;border-radius:50%;background:var(--moss);color:var(--cream);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.35);text-decoration:none}
+.wa svg{width:28px;height:28px;fill:currentColor}
+body.nopromo .wa{bottom:18px}
+footer{padding-bottom:140px}
+@media (max-width:1000px){
+ .cuc{grid-template-columns:1fr;padding:34px 24px;background:linear-gradient(180deg,rgba(22,15,9,.90) 0%,rgba(22,15,9,.70) 55%,rgba(22,15,9,.45) 100%),#160f09 url(https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@PLACEHOLDER/gift/img/fireworks.jpg) 50% 15%/cover no-repeat}.cuc .d{text-align:left}.cu{padding:30px 0 44px}
+ .split{grid-template-columns:1fr;gap:26px}.split .ph{aspect-ratio:4/3}
+ .hero{padding:84px 10px 10px}.hero .frame{border-radius:22px;min-height:calc(100svh - 150px)}
+ .promo{bottom:70px;font-size:12px;padding:8px 52px 8px 12px;gap:10px;justify-content:flex-start}
+ .promo .long{display:none}
+ .wa{display:none}body.review .promo .note{display:none}.promo>span:first-child{white-space:nowrap;font-size:11.5px;letter-spacing:.08em}
+ .rtoggle{bottom:136px;left:16px}
+}
+body.review .hero{padding-top:120px}
+@media (max-width:640px){body.review .hero{padding-top:134px}}
+body.review .hero .note{top:16px}
+
+.vwrap{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#241b10}
+.vwrap video::-webkit-media-controls,.vwrap video::-webkit-media-controls-start-playback-button,.vwrap video::-webkit-media-controls-overlay-play-button,.vwrap video::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none}
+.vwrap.still video{animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.vwrap video{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.vpause{position:absolute;z-index:3;inset-inline-end:16px;top:16px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(253,251,245,.55);background:rgba(0,0,0,.4);color:var(--cream);font-size:11px;letter-spacing:-1px;cursor:pointer}
+.vpause[aria-pressed="true"]{letter-spacing:0;font-size:13px}
+.lang{appearance:none;-webkit-appearance:none;background:transparent;color:var(--cream);border:1px solid rgba(253,251,245,.5);border-radius:999px;height:42px;padding:0 34px 0 16px;font:500 13px var(--fbtn),sans-serif;letter-spacing:.08em;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23FDFBF5' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+html[lang=ru]{--fh:"Lora";--fb:"Manrope";--fbtn:"Jost"}
+html[lang=he]{--fh:"Noto Serif Hebrew";--fb:"Noto Sans Hebrew";--fbtn:"Noto Sans Hebrew"}
+html[lang=ar]{--fh:"Noto Naskh Arabic";--fb:"Noto Sans Arabic";--fbtn:"Noto Sans Arabic"}
+html[lang=hi]{--fh:"Noto Serif Devanagari";--fb:"Noto Sans Devanagari";--fbtn:"Noto Sans Devanagari"}
+html[lang=zh]{--fh:"Noto Serif SC";--fb:"Noto Sans SC";--fbtn:"Noto Sans SC"}
+html[lang=ar] *,html[lang=hi] *{letter-spacing:0!important}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=hi] h1,html[lang=hi] h2,html[lang=hi] h3{line-height:1.3}
+[dir=rtl] .lang{padding:0 16px 0 34px;background-position:left 14px center}
+.lang option{color:#332F1B;background:#FDFBF5}
+.nav{margin-left:0;margin-inline-start:auto}
+[dir=rtl] .hero h1{max-width:11ch;font-size:clamp(40px,5.6vw,80px)}
+@media (max-width:1000px){
+ .hero .frame>img.bg{display:none}
+ .hdr .lang{margin-inline-start:auto;height:44px}.hdr .burger{margin-left:0;margin-inline-start:10px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== New Year page ===== */
+body.ny{padding-bottom:0}
+.nyh{position:relative;background:var(--timber);padding:90px 14px 14px;color:var(--cream)}
+.nyh .frame{position:relative;border-radius:30px;overflow:hidden;min-height:calc(100svh - 104px);display:flex;align-items:flex-end;isolation:isolate;background:#160f09}
+.nyh .frame>img.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:-4;transform:scale(1.04);animation:kb 26s ease-in-out infinite alternate}
+.nyh .frame::after{content:"";position:absolute;inset:0;z-index:-3;background:linear-gradient(90deg,rgba(22,15,9,.78) 0%,rgba(22,15,9,.42) 55%,rgba(22,15,9,.18) 100%),linear-gradient(180deg,rgba(22,15,9,.35) 0%,rgba(22,15,9,.05) 35%,rgba(22,15,9,.35) 60%,rgba(22,15,9,.9) 100%)}
+.fwc{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;mix-blend-mode:screen}
+.burst{position:absolute;z-index:-1;width:clamp(150px,22vw,330px);aspect-ratio:1;pointer-events:none;opacity:0;background:center/contain no-repeat;animation:bst 8s ease-out infinite;mix-blend-mode:screen}
+.burst.b1{top:7%;inset-inline-end:7%;background-image:url(https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@PLACEHOLDER/gift/img/burst-cream.png);animation-delay:.6s}
+.burst.b2{top:24%;inset-inline-end:30%;width:clamp(110px,15vw,230px);background-image:url(https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@PLACEHOLDER/gift/img/burst-gold.png);animation-delay:3.1s}
+.burst.b3{top:5%;inset-inline-start:34%;width:clamp(120px,17vw,260px);background-image:url(https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@PLACEHOLDER/gift/img/burst-gold.png);animation-delay:5.4s}
+@keyframes bst{0%{transform:scale(.12) rotate(0);opacity:0}7%{opacity:.95}34%{transform:scale(1) rotate(10deg);opacity:.9}62%{transform:scale(1.1) rotate(16deg);opacity:0}100%{opacity:0}}
+.nyh .inner{width:100%;padding-bottom:44px;padding-top:110px;position:relative}
+.nyh .kick{display:inline-flex;align-items:center;gap:10px;font:500 13.5px var(--fbtn);letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(253,251,245,.5);border-radius:999px;padding:8px 18px;background:rgba(0,0,0,.28);margin-bottom:22px}
+.nyh h1{font-size:clamp(46px,7.6vw,112px);max-width:12ch;font-weight:400;text-shadow:0 2px 28px rgba(20,14,6,.5)}
+.nyh .sub{font-size:clamp(19px,2.2vw,28px);margin:16px 0 30px;font-family:var(--fh),Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 96;font-style:italic;color:var(--sand);text-shadow:0 2px 20px rgba(20,14,6,.5)}
+.nyh .depl{margin:18px 0 0;font-size:15.5px;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips span{font-size:13.5px;letter-spacing:.06em;border:1px solid rgba(253,251,245,.4);border-radius:999px;padding:7px 16px;background:rgba(0,0,0,.22)}
+.nyh .btn-primary{min-height:54px;padding:0 32px}
+/* countdown */
+.cdw{position:relative;overflow:hidden;padding:84px 0 92px;text-align:center;isolation:isolate}
+.cdw .fwc{opacity:.8;z-index:0}
+.cdw .wrap{position:relative;z-index:1}
+.cdw h2{font-size:clamp(26px,3.4vw,44px);font-weight:400;max-width:22ch;margin:0 auto}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:900px;margin:40px auto 0}
+.cd .cell{border:1px solid rgba(189,167,121,.55);border-radius:24px;padding:26px 8px 20px;background:rgba(253,251,245,.04)}
+.cd b{display:block;font:400 clamp(44px,8vw,104px)/1 var(--fh),serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;color:var(--sand);font-variant-numeric:tabular-nums;direction:ltr}
+.cd em{display:block;margin-top:12px;font:500 13px var(--fbtn);letter-spacing:.18em;text-transform:uppercase;font-style:normal;opacity:.85}
+.cdone{display:none;font:400 clamp(40px,7vw,88px)/1.05 var(--fh),serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;color:var(--sand);margin-top:34px}
+.cdw.done .cd{display:none}.cdw.done .cdone{display:block}
+/* programme */
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
+.pc{background:rgba(189,167,121,.16);border:1px solid rgba(51,47,27,.12);border-radius:24px;padding:28px 24px 26px;transition:transform .25s,background .25s}
+.pc:hover{transform:translateY(-3px);background:rgba(189,167,121,.26)}
+.pc img{width:54px;height:54px;margin-bottom:18px}
+.pc h3{font-size:22px;font-weight:500;line-height:1.15;margin-bottom:10px}
+.pc p{margin:0;font-size:16px;color:#4a432a}
+.progcta{text-align:center;margin-top:46px}
+.sec.pro h2{max-width:20ch}
+/* gallery */
+.ngal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.ngal figure{margin:0;border-radius:22px;overflow:hidden;aspect-ratio:2/3;background:#2a2716}
+.ngal img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.ngal figure:hover img{transform:scale(1.04)}
+.nyfinal{position:relative;overflow:hidden}
+.nyfinal .fwc{z-index:-1}
+.nyfinal p.dl{margin:18px auto 28px}
+footer{padding-bottom:56px}
+.nav a.cur{text-decoration:underline;text-underline-offset:5px}
+@media (max-width:1000px){
+ .prog{grid-template-columns:repeat(2,1fr)}
+ .nyh{padding:84px 10px 10px}.nyh .frame{border-radius:22px;min-height:calc(100svh - 150px)}
+ .nyh .inner{padding-top:90px;padding-bottom:30px}
+ footer{padding-bottom:110px}
+}
+@media (max-width:640px){
+ .prog{grid-template-columns:1fr}
+ .cd{gap:8px}.cd .cell{border-radius:16px;padding:18px 2px 14px}.cd em{font-size:10.5px;letter-spacing:.1em}
+ .ngal{grid-template-columns:1fr}.ngal figure{aspect-ratio:4/5}
+ .cdw{padding:60px 0 64px}
+ .chips span{font-size:12.5px;padding:6px 13px}
+ .nyh h1{font-size:clamp(40px,12.5vw,64px)}
+}
+[dir=rtl] .nyh .sub{font-style:normal}
+[dir=rtl] .nyh h1{max-width:11ch}
+html[lang=ar] .cd em,html[lang=ar] .nyh .kick{letter-spacing:0!important}
+@media (prefers-reduced-motion:reduce){.burst{display:none}.fwc{display:none}.nyh .frame>img.pic{transform:none}}
+[id]{scroll-margin-top:84px}
+html[lang=zh] .sec h2,html[lang=zh] .final h2{max-width:none}
+
+
+/* ===== Gift certificate page ===== */
+.gifth .frame>img.pic{object-position:50% 38%}
+.gifth h1{max-width:14ch}
+[dir=rtl] .gifth h1{max-width:20ch;font-size:clamp(36px,5.2vw,76px)}
+.gifth .sub{font-family:var(--fb),system-ui,sans-serif;font-style:normal;font-variation-settings:normal;color:var(--cream);max-width:46ch;font-size:clamp(17px,1.7vw,21px);opacity:.95}
+.gifts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:46px}
+.gc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:26px 26px 24px;border-radius:26px;background:var(--timber);color:var(--cream);text-decoration:none;overflow:hidden;isolation:isolate;min-height:300px;transition:transform .28s,box-shadow .28s}
+.gc::before{content:"";position:absolute;z-index:-1;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;border:1px solid rgba(189,167,121,.45);box-shadow:0 0 0 26px rgba(189,167,121,.07),0 0 0 54px rgba(189,167,121,.05)}
+.gc:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(51,47,27,.25)}
+.gc:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.gc .gl{height:26px;width:auto;margin-bottom:6px;opacity:.92}
+.gc .gk{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand)}
+.gc b{margin-top:auto;font-family:var(--fh),Georgia,serif;font-weight:400;font-size:clamp(50px,5.2vw,72px);line-height:1;letter-spacing:-.02em;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;font-variant-numeric:lining-nums;direction:ltr}
+.gc em{font-style:normal;font:500 13px var(--fbtn),sans-serif;letter-spacing:.2em;color:var(--sand);margin-bottom:22px}
+.gc .gb{align-self:stretch;text-align:center;border-top:1px dashed rgba(253,251,245,.35);padding-top:18px;font:500 14px/1 var(--fbtn),sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--cream)}
+.gc .gb::after{content:" \2192";display:inline-block;transition:transform .25s}
+.gc:hover .gb::after{transform:translateX(4px)}
+[dir=rtl] .gc .gb::after{content:" \2190"}
+[dir=rtl] .gc{align-items:flex-start}
+[dir=rtl] .gc::before{right:auto;left:-70px}
+.steps{grid-template-columns:repeat(4,1fr)}
+.pc.st{background:rgba(253,251,245,.55);border-color:rgba(51,47,27,.14);padding:30px 26px 28px}
+.pc.st:hover{background:rgba(253,251,245,.8)}
+.pc .num{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--timber);color:var(--cream);font:400 22px/1 var(--fh),Georgia,serif;margin-bottom:20px;font-variant-numeric:lining-nums}
+.pc.st p{font-size:17px;color:var(--ink)}
+.terms{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{position:relative;padding:17px 0 17px 34px;border-bottom:1px solid rgba(51,47,27,.16);font-size:17.5px}
+.tl li:first-child{border-top:1px solid rgba(51,47,27,.16)}
+.tl li::before{content:"";position:absolute;left:4px;top:26px;width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 5px rgba(189,167,121,.25)}
+[dir=rtl] .tl li{padding:17px 34px 17px 0}[dir=rtl] .tl li::before{left:auto;right:4px}
+@media (max-width:1000px){.gifts{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.terms{grid-template-columns:1fr;gap:26px}}
+@media (max-width:640px){.gifts{gap:12px}.gc{min-height:236px;padding:20px 18px 18px;border-radius:20px}.gc .gl{height:22px}.gc b{font-size:clamp(38px,11vw,52px)}.gc em{margin-bottom:16px}.gc .gb{font-size:12.5px;padding-top:14px}.steps{grid-template-columns:1fr}.gifth h1{font-size:clamp(38px,11.5vw,60px)}}
+.t-popup{overflow-x:hidden !important;}</style>
+<header class="hdr" id="hdr">
+ <div class="wrap">
+  <a class="logo" href="https://cocoon-samui.com/" aria-label="Cocoon Viewpoint Restaurant"><img src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@PLACEHOLDER/gift/img/logo.svg" alt="Cocoon Viewpoint Restaurant"></a>
+  <nav class="nav" aria-label="Main">
+   <a href="#amounts" data-i="nava">Amounts</a>
+   <a href="#how" data-i="navb">How to buy</a>
+   <a href="#terms" data-i="navt">Terms</a>
+   <a href="https://cocoon-samui.com/" rel="noopener" data-i="navh">Restaurant</a>
+  </nav>
+  <select class="lang" id="lang" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="de">DE</option><option value="he">עב</option><option value="ru">RU</option><option value="it">IT</option><option value="es">ES</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select>
+  <button class="btn btn-primary" data-open="book" data-i="book">Book</button>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+ </div>
+</header>
+
+<div class="drawer" id="drawer" role="dialog" aria-label="Menu">
+ <button class="x" id="dclose" aria-label="Close menu">&times;</button>
+ <a class="l" href="#amounts" data-i="nava">Amounts</a><a class="l" href="#how" data-i="navb">How to buy</a><a class="l" href="#terms" data-i="navt">Terms</a>
+ <a class="l" href="https://cocoon-samui.com/" rel="noopener" data-i="navh">Restaurant</a>
+</div>
+
+<main id="top">
+<section class="nyh gifth" aria-label="Gift certificate">
+ <div class="frame">
+  <img class="pic" src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@PLACEHOLDER/gift/img/gift-hero.jpg" alt="" aria-hidden="true">
+  <div class="wrap inner">
+   <span class="kick" data-i="kick">Gift certificate</span>
+   <h1 data-i="h1">The perfect dinner gift in Koh Samui</h1>
+   <p class="sub" data-i="sub">Surprise someone with an unforgettable evening at Cocoon Viewpoint: sunset views, fine cuisine and a truly special atmosphere.</p>
+   <div class="ctas"><a class="btn btn-primary" href="https://wa.me/66991169475" rel="noopener" data-i="bwa">Buy via WhatsApp</a><a class="btn btn-ghost" href="https://t.me/marketing_cocoon" rel="noopener" data-i="btg">Buy via Telegram</a></div>
+   <div class="chips"><span data-i="c1">Sent as an electronic file</span><span data-i="c2">Valid for 2 months</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="amounts">
+ <div class="wrap">
+  <span class="eyebrow" data-i="kick">Gift certificate</span>
+  <h2 data-i="ah" style="margin-top:14px">Choose a certificate amount</h2>
+  <p class="lead" data-i="ap">Pick an amount, then message us on WhatsApp or Telegram to purchase.</p>
+  <div class="gifts">
+   <a class="gc" href="https://wa.me/66991169475?text=Hello!%20I%27d%20like%20to%20buy%20a%20Cocoon%20gift%20certificate%20for%201500%20THB." rel="noopener" aria-label="1,500 THB">
+    <img class="gl" src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@PLACEHOLDER/gift/img/logo.svg" alt="" aria-hidden="true">
+    <span class="gk" data-i="kick">Gift certificate</span>
+    <b>1,500</b><em data-i="thb">THB</em>
+    <span class="gb" data-i="sel">Choose</span>
+   </a>
+   <a class="gc" href="https://wa.me/66991169475?text=Hello!%20I%27d%20like%20to%20buy%20a%20Cocoon%20gift%20certificate%20for%203000%20THB." rel="noopener" aria-label="3,000 THB">
+    <img class="gl" src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@PLACEHOLDER/gift/img/logo.svg" alt="" aria-hidden="true">
+    <span class="gk" data-i="kick">Gift certificate</span>
+    <b>3,000</b><em data-i="thb">THB</em>
+    <span class="gb" data-i="sel">Choose</span>
+   </a>
+   <a class="gc" href="https://wa.me/66991169475?text=Hello!%20I%27d%20like%20to%20buy%20a%20Cocoon%20gift%20certificate%20for%205000%20THB." rel="noopener" aria-label="5,000 THB">
+    <img class="gl" src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@PLACEHOLDER/gift/img/logo.svg" alt="" aria-hidden="true">
+    <span class="gk" data-i="kick">Gift certificate</span>
+    <b>5,000</b><em data-i="thb">THB</em>
+    <span class="gb" data-i="sel">Choose</span>
+   </a>
+   <a class="gc" href="https://wa.me/66991169475?text=Hello!%20I%27d%20like%20to%20buy%20a%20Cocoon%20gift%20certificate%20for%2010000%20THB." rel="noopener" aria-label="10,000 THB">
+    <img class="gl" src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@PLACEHOLDER/gift/img/logo.svg" alt="" aria-hidden="true">
+    <span class="gk" data-i="kick">Gift certificate</span>
+    <b>10,000</b><em data-i="thb">THB</em>
+    <span class="gb" data-i="sel">Choose</span>
+   </a>
+  </div>
+ </div>
+</section>
+
+<section class="sec sandbg" id="how">
+ <div class="wrap">
+  <h2 data-i="hh">How to buy</h2>
+  <div class="prog steps">
+   <article class="pc st"><span class="num">1</span><p data-i="s1">Choose a certificate value.</p></article>
+   <article class="pc st"><span class="num">2</span><p data-i="s2">Tap WhatsApp or Telegram and message us.</p></article>
+   <article class="pc st"><span class="num">3</span><p data-i="s3">Our manager confirms details and shares payment instructions.</p></article>
+   <article class="pc st"><span class="num">4</span><p data-i="s4">After payment, we send your gift certificate as an electronic file that you can forward to the recipient.</p></article>
+  </div>
+  <div class="progcta ctas" style="justify-content:center"><a class="btn btn-dark" href="https://wa.me/66991169475" rel="noopener" data-i="bwa">Buy via WhatsApp</a><a class="btn btn-line" href="https://t.me/marketing_cocoon" rel="noopener" data-i="btg">Buy via Telegram</a></div>
+ </div>
+</section>
+
+<section class="sec" id="terms">
+ <div class="wrap terms">
+  <h2 data-i="th">Terms and conditions</h2>
+  <ul class="tl">
+    <li data-i="t1">The certificate must be presented when redeeming.</li>
+    <li data-i="t2">Reservation is recommended, especially during high season.</li>
+    <li data-i="t3">Treat the certificate like cash; we may not be able to replace it if lost or deleted.</li>
+    <li data-i="t4">Not redeemable for cash and non-refundable.</li>
+    <li data-i="t5">Remaining balance is not refundable and will not be paid out as cash.</li>
+    <li data-i="t6">One-time use.</li>
+    <li data-i="t7">Valid for 2 months from the purchase date.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="final nyfinal" aria-label="Gift">
+ <img src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@PLACEHOLDER/gift/img/gift-final.jpg" alt="" aria-hidden="true">
+ <div class="wrap">
+  <h2 data-i="fh">Give an unforgettable evening</h2>
+  <p data-i="fp">Message us on WhatsApp or Telegram and our manager will take care of the rest.</p>
+  <div class="ctas"><a class="btn btn-primary" href="https://wa.me/66991169475" rel="noopener" data-i="bwa">Buy via WhatsApp</a><a class="btn btn-ghost" href="https://t.me/marketing_cocoon" rel="noopener" data-i="btg">Buy via Telegram</a></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><img src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@PLACEHOLDER/gift/img/logo.svg" alt="Cocoon Viewpoint Restaurant"><p data-i="ft">Thai and European kitchen at the best viewpoint on Koh Samui.</p></div>
+  <div><h4 data-i="fv">Visit</h4><p>33/67 Village No. 4, Ko Samui,<br>Surat Thani 84320</p><p><a href="https://maps.app.goo.gl/nNxoWgzobFKggucV9" rel="noopener">Google Maps</a></p></div>
+  <div><h4 data-i="fc">Contact</h4><p>+66 93 586 1777</p><p>cocoon.viewpoint@cocoonfamily.org</p><p><a href="https://wa.me/66935861777" rel="noopener">WhatsApp</a></p></div>
+  <div><h4 data-i="ff">Follow</h4><p><a href="https://www.instagram.com/cocoonviewpoint" rel="noopener">Instagram</a></p></div>
+ </div>
+</footer>
+
+<a class="wa" href="https://wa.me/66991169475" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.7-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200c0 1.300.9 2.500 1 2.700.1.200 1.800 2.800 4.400 3.900 1.600.7 2.300.8 3.100.7.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<div class="mbar"><button class="btn btn-primary" data-open="book" data-i="res">Reserve a table</button><a class="btn btn-ghost" href="https://wa.me/66991169475" rel="noopener">WhatsApp</a></div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Reserve a table">
+ <button class="rpx" id="dx" aria-label="Close">&times;</button>
+ <div class="dlg rp" id="rpbox">
+  <iframe id="rpframe" title="Reserve a table at Cocoon Viewpoint" allow="payment" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <div class="rpfail" id="rpfail" hidden>
+   <h3 data-i="res">Reserve a table</h3>
+   <p>Предпросмотр: в этом окне просмотра сторонние виджеты блокируются, поэтому форма RestoPlace здесь не показывается. На сайте cocoon-samui.com она откроется прямо в этом окне.</p>
+   <a class="btn btn-dark" id="rpopen" href="https://www.restoplace.ws/?address=941eae88750bd5531e16" target="_blank" rel="noopener">Открыть бронирование RestoPlace</a>
+  </div>
+ </div>
+</div>
+
+<script>(function(){
+ var T={"fr": {"nava": "Montants", "navb": "Comment acheter", "navt": "Conditions", "kick": "Chèque-cadeau", "h1": "Le cadeau idéal pour un dîner à Koh Samui", "sub": "Offrez une soirée inoubliable au Cocoon Viewpoint : vue sur le coucher du soleil, cuisine raffinée et atmosphère vraiment unique.", "bwa": "Acheter via WhatsApp", "btg": "Acheter via Telegram", "c1": "Envoyé sous forme de fichier électronique", "c2": "Valable 2 mois", "ah": "Choisissez le montant du chèque-cadeau", "ap": "Choisissez un montant, puis écrivez-nous sur WhatsApp ou Telegram pour l'acheter.", "thb": "THB", "sel": "Choisir", "hh": "Comment acheter", "s1": "Choisissez la valeur du chèque-cadeau.", "s2": "Touchez WhatsApp ou Telegram et écrivez-nous.", "s3": "Notre responsable confirme les détails et vous communique les instructions de paiement.", "s4": "Après le paiement, nous vous envoyons le chèque-cadeau sous forme de fichier électronique, à transmettre à la personne qui le recevra.", "th": "Conditions d'utilisation", "t1": "Le chèque-cadeau doit être présenté lors de son utilisation.", "t2": "Une réservation est recommandée, surtout en haute saison.", "t3": "Traitez le chèque-cadeau comme de l'argent liquide : en cas de perte ou de suppression, nous ne pourrons peut-être pas le remplacer.", "t4": "Non échangeable contre des espèces et non remboursable.", "t5": "Le solde restant n'est ni remboursable ni versé en espèces.", "t6": "Utilisation unique.", "t7": "Valable 2 mois à compter de la date d'achat.", "fh": "Offrez une soirée inoubliable", "fp": "Écrivez-nous sur WhatsApp ou Telegram, notre responsable s'occupe du reste.", "navh": "Restaurant", "res": "Réserver une table", "book": "Réserver", "ft": "Cuisine thaïe et européenne au meilleur point de vue de Koh Samui.", "fv": "Nous trouver", "fc": "Contact", "ff": "Suivez-nous"}, "de": {"nava": "Beträge", "navb": "So kaufen Sie", "navt": "Bedingungen", "kick": "Geschenkgutschein", "h1": "Das perfekte Dinner-Geschenk auf Koh Samui", "sub": "Überraschen Sie jemanden mit einem unvergesslichen Abend im Cocoon Viewpoint: Sonnenuntergangsblick, feine Küche und eine ganz besondere Atmosphäre.", "bwa": "Per WhatsApp kaufen", "btg": "Per Telegram kaufen", "c1": "Als digitale Datei zugesendet", "c2": "2 Monate gültig", "ah": "Betrag des Gutscheins wählen", "ap": "Wählen Sie einen Betrag und schreiben Sie uns per WhatsApp oder Telegram, um ihn zu kaufen.", "thb": "THB", "sel": "Wählen", "hh": "So kaufen Sie", "s1": "Wählen Sie den Wert des Gutscheins.", "s2": "Tippen Sie auf WhatsApp oder Telegram und schreiben Sie uns.", "s3": "Unser Manager bestätigt die Details und teilt Ihnen die Zahlungsanweisungen mit.", "s4": "Nach der Zahlung senden wir Ihnen den Geschenkgutschein als digitale Datei, die Sie an die beschenkte Person weiterleiten können.", "th": "Bedingungen", "t1": "Der Gutschein muss bei der Einlösung vorgelegt werden.", "t2": "Eine Reservierung wird empfohlen, besonders in der Hauptsaison.", "t3": "Behandeln Sie den Gutschein wie Bargeld: Bei Verlust oder Löschung können wir ihn möglicherweise nicht ersetzen.", "t4": "Keine Barauszahlung und nicht erstattungsfähig.", "t5": "Ein Restguthaben wird weder erstattet noch bar ausgezahlt.", "t6": "Nur einmal einlösbar.", "t7": "Ab Kaufdatum 2 Monate gültig.", "fh": "Verschenken Sie einen unvergesslichen Abend", "fp": "Schreiben Sie uns per WhatsApp oder Telegram, unser Manager kümmert sich um den Rest.", "navh": "Restaurant", "res": "Tisch reservieren", "book": "Reservieren", "ft": "Thailändische und europäische Küche am schönsten Aussichtspunkt von Koh Samui.", "fv": "Besuch", "fc": "Kontakt", "ff": "Folgen Sie uns"}, "he": {"nava": "סכומים", "navb": "איך לרכוש", "navt": "תנאים", "kick": "שובר מתנה", "h1": "מתנת הארוחה המושלמת בקו סמוי", "sub": "הפתיעו מישהו בערב בלתי נשכח ב-Cocoon Viewpoint: נוף לשקיעה, מטבח משובח ואווירה מיוחדת באמת.", "bwa": "רכישה בוואטסאפ", "btg": "רכישה בטלגרם", "c1": "נשלח כקובץ אלקטרוני", "c2": "בתוקף לחודשיים", "ah": "בחרו סכום לשובר", "ap": "בחרו סכום ואז כתבו לנו בוואטסאפ או בטלגרם כדי לרכוש.", "thb": "באט", "sel": "בחירה", "hh": "איך לרכוש", "s1": "בוחרים ערך לשובר.", "s2": "לוחצים על וואטסאפ או טלגרם וכותבים לנו.", "s3": "המנהל שלנו מאשר את הפרטים ושולח הוראות תשלום.", "s4": "לאחר התשלום נשלח לכם את שובר המתנה כקובץ אלקטרוני שאפשר להעביר למקבל.", "th": "תנאי שימוש", "t1": "יש להציג את השובר בעת המימוש.", "t2": "מומלץ להזמין שולחן מראש, במיוחד בעונה העמוסה.", "t3": "התייחסו לשובר כאל כסף מזומן; ייתכן שלא נוכל להחליף אותו אם יאבד או יימחק.", "t4": "לא ניתן לפדות במזומן ואינו ניתן להחזר.", "t5": "יתרה שנותרה אינה ניתנת להחזר ולא תשולם במזומן.", "t6": "לשימוש חד-פעמי.", "t7": "בתוקף לחודשיים מתאריך הרכישה.", "fh": "תנו במתנה ערב בלתי נשכח", "fp": "כתבו לנו בוואטסאפ או בטלגרם והמנהל שלנו ידאג להמשך.", "navh": "המסעדה", "res": "להזמנת שולחן", "book": "הזמנה", "ft": "מטבח תאילנדי ואירופי בנקודת התצפית הטובה ביותר בקו סמוי.", "fv": "הגעה", "fc": "יצירת קשר", "ff": "עקבו אחרינו"}, "ru": {"nava": "Номиналы", "navb": "Как купить", "navt": "Условия", "kick": "Подарочный сертификат", "h1": "Идеальный подарок: ужин на Самуи", "sub": "Подарите близким незабываемый вечер в Cocoon Viewpoint: закат с видом на море, изысканная кухня и особая атмосфера.", "bwa": "Купить в WhatsApp", "btg": "Купить в Telegram", "c1": "Высылаем в виде электронного файла", "c2": "Действует 2 месяца", "ah": "Выберите номинал сертификата", "ap": "Выберите сумму и напишите нам в WhatsApp или Telegram, чтобы купить.", "thb": "THB", "sel": "Выбрать", "hh": "Как купить", "s1": "Выберите номинал сертификата.", "s2": "Нажмите WhatsApp или Telegram и напишите нам.", "s3": "Наш менеджер подтвердит детали и пришлёт реквизиты для оплаты.", "s4": "После оплаты мы отправим подарочный сертификат в виде электронного файла, который можно переслать получателю.", "th": "Условия использования", "t1": "Сертификат нужно предъявить при использовании.", "t2": "Рекомендуем бронировать стол заранее, особенно в высокий сезон.", "t3": "Относитесь к сертификату как к наличным: при утере или удалении мы можем не восстановить его.", "t4": "Не обменивается на наличные и не подлежит возврату.", "t5": "Остаток по сертификату не возвращается и не выплачивается наличными.", "t6": "Использование одноразовое.", "t7": "Действует 2 месяца с даты покупки.", "fh": "Подарите незабываемый вечер", "fp": "Напишите нам в WhatsApp или Telegram, остальное возьмёт на себя наш менеджер.", "navh": "Ресторан", "res": "Забронировать стол", "book": "Забронировать", "ft": "Тайская и европейская кухня на лучшей смотровой точке Самуи.", "fv": "Как добраться", "fc": "Контакты", "ff": "Мы в соцсетях"}, "it": {"nava": "Importi", "navb": "Come acquistare", "navt": "Condizioni", "kick": "Buono regalo", "h1": "Il regalo perfetto per una cena a Koh Samui", "sub": "Sorprendi qualcuno con una serata indimenticabile al Cocoon Viewpoint: vista sul tramonto, cucina raffinata e un'atmosfera davvero speciale.", "bwa": "Acquista su WhatsApp", "btg": "Acquista su Telegram", "c1": "Inviato come file elettronico", "c2": "Valido 2 mesi", "ah": "Scegli l'importo del buono", "ap": "Scegli un importo, poi scrivici su WhatsApp o Telegram per acquistarlo.", "thb": "THB", "sel": "Scegli", "hh": "Come acquistare", "s1": "Scegli il valore del buono.", "s2": "Tocca WhatsApp o Telegram e scrivici.", "s3": "Il nostro manager conferma i dettagli e invia le istruzioni di pagamento.", "s4": "Dopo il pagamento ti inviamo il buono regalo come file elettronico, da inoltrare al destinatario.", "th": "Termini e condizioni", "t1": "Il buono deve essere presentato al momento dell'utilizzo.", "t2": "Si consiglia di prenotare, soprattutto in alta stagione.", "t3": "Tratta il buono come denaro contante: se viene smarrito o eliminato potremmo non poterlo sostituire.", "t4": "Non convertibile in denaro e non rimborsabile.", "t5": "Il saldo residuo non è rimborsabile e non verrà pagato in contanti.", "t6": "Utilizzo singolo.", "t7": "Valido 2 mesi dalla data di acquisto.", "fh": "Regala una serata indimenticabile", "fp": "Scrivici su WhatsApp o Telegram: al resto pensa il nostro manager.", "navh": "Ristorante", "res": "Prenota un tavolo", "book": "Prenota", "ft": "Cucina thailandese ed europea nel miglior punto panoramico di Koh Samui.", "fv": "Dove siamo", "fc": "Contatti", "ff": "Seguici"}, "es": {"nava": "Importes", "navb": "Cómo comprar", "navt": "Condiciones", "kick": "Certificado de regalo", "h1": "El regalo perfecto para una cena en Koh Samui", "sub": "Sorprende a alguien con una noche inolvidable en Cocoon Viewpoint: vistas al atardecer, cocina refinada y un ambiente realmente especial.", "bwa": "Comprar por WhatsApp", "btg": "Comprar por Telegram", "c1": "Se envía como archivo electrónico", "c2": "Válido durante 2 meses", "ah": "Elige el importe del certificado", "ap": "Elige un importe y escríbenos por WhatsApp o Telegram para comprarlo.", "thb": "THB", "sel": "Elegir", "hh": "Cómo comprar", "s1": "Elige el valor del certificado.", "s2": "Pulsa WhatsApp o Telegram y escríbenos.", "s3": "Nuestro responsable confirma los detalles y te envía las instrucciones de pago.", "s4": "Tras el pago, te enviamos el certificado de regalo como archivo electrónico para que lo reenvíes a quien lo recibirá.", "th": "Términos y condiciones", "t1": "El certificado debe presentarse al canjearlo.", "t2": "Se recomienda reservar, sobre todo en temporada alta.", "t3": "Trata el certificado como dinero en efectivo: si se pierde o se elimina, es posible que no podamos reemplazarlo.", "t4": "No canjeable por dinero en efectivo y no reembolsable.", "t5": "El saldo restante no es reembolsable ni se pagará en efectivo.", "t6": "De un solo uso.", "t7": "Válido durante 2 meses desde la fecha de compra.", "fh": "Regala una noche inolvidable", "fp": "Escríbenos por WhatsApp o Telegram y nuestro responsable se encargará del resto.", "navh": "Restaurante", "res": "Reservar una mesa", "book": "Reservar", "ft": "Cocina tailandesa y europea en el mejor mirador de Koh Samui.", "fv": "Visítanos", "fc": "Contacto", "ff": "Síguenos"}, "zh": {"nava": "面额", "navb": "购买方式", "navt": "条款", "kick": "礼品券", "h1": "苏梅岛完美的晚餐礼物", "sub": "在 Cocoon Viewpoint 为 TA 准备一个难忘的夜晚：日落美景、精致美食和真正特别的氛围。", "bwa": "通过 WhatsApp 购买", "btg": "通过 Telegram 购买", "c1": "以电子文件发送", "c2": "有效期 2 个月", "ah": "选择礼品券面额", "ap": "选择面额，然后通过 WhatsApp 或 Telegram 联系我们购买。", "thb": "泰铢", "sel": "选择", "hh": "购买方式", "s1": "选择礼品券面额。", "s2": "点击 WhatsApp 或 Telegram 给我们留言。", "s3": "我们的经理会确认细节并发送付款说明。", "s4": "付款后，我们会以电子文件形式发送礼品券，您可以转发给收礼人。", "th": "使用条款", "t1": "兑换时必须出示礼品券。", "t2": "建议提前预订，旺季尤其如此。", "t3": "请像对待现金一样保管礼品券；如遗失或被删除，我们可能无法补发。", "t4": "不可兑换现金，不可退款。", "t5": "剩余金额不可退款，也不会以现金支付。", "t6": "仅限一次使用。", "t7": "自购买之日起 2 个月内有效。", "fh": "送出一个难忘的夜晚", "fp": "通过 WhatsApp 或 Telegram 联系我们，其余交给我们的经理。", "navh": "餐厅", "res": "预订餐位", "book": "预订", "ft": "苏梅岛最佳观景点的泰式与欧式料理。", "fv": "到访", "fc": "联系", "ff": "关注我们"}, "hi": {"nava": "राशियाँ", "navb": "कैसे खरीदें", "navt": "शर्तें", "kick": "गिफ़्ट सर्टिफ़िकेट", "h1": "को समुई में डिनर का बेहतरीन तोहफ़ा", "sub": "Cocoon Viewpoint में किसी को एक यादगार शाम का तोहफ़ा दीजिए: सूर्यास्त के नज़ारे, उम्दा खाना और सचमुच ख़ास माहौल।", "bwa": "WhatsApp से खरीदें", "btg": "Telegram से खरीदें", "c1": "इलेक्ट्रॉनिक फ़ाइल के रूप में भेजा जाता है", "c2": "2 महीने तक मान्य", "ah": "सर्टिफ़िकेट की राशि चुनिए", "ap": "राशि चुनिए, फिर खरीदने के लिए हमें WhatsApp या Telegram पर संदेश भेजिए।", "thb": "THB", "sel": "चुनें", "hh": "कैसे खरीदें", "s1": "सर्टिफ़िकेट की राशि चुनिए।", "s2": "WhatsApp या Telegram पर टैप करके हमें संदेश भेजिए।", "s3": "हमारे मैनेजर विवरण की पुष्टि करेंगे और भुगतान के निर्देश भेजेंगे।", "s4": "भुगतान के बाद हम गिफ़्ट सर्टिफ़िकेट इलेक्ट्रॉनिक फ़ाइल के रूप में भेजेंगे, जिसे आप पाने वाले को फ़ॉरवर्ड कर सकते हैं।", "th": "नियम और शर्तें", "t1": "इस्तेमाल करते समय सर्टिफ़िकेट दिखाना ज़रूरी है।", "t2": "ख़ासकर हाई सीज़न में टेबल बुक करना बेहतर है।", "t3": "सर्टिफ़िकेट को नकद की तरह संभालिए; खो जाने या डिलीट होने पर हम उसे दोबारा जारी नहीं कर पाएँगे।", "t4": "नकद में नहीं बदला जा सकता और रिफ़ंड नहीं होता।", "t5": "बची हुई राशि न रिफ़ंड होगी, न नकद दी जाएगी।", "t6": "सिर्फ़ एक बार इस्तेमाल के लिए।", "t7": "खरीद की तारीख़ से 2 महीने तक मान्य।", "fh": "एक यादगार शाम तोहफ़े में दीजिए", "fp": "हमें WhatsApp या Telegram पर संदेश भेजिए, बाक़ी काम हमारे मैनेजर संभाल लेंगे।", "navh": "रेस्टोरेंट", "res": "टेबल बुक करें", "book": "बुक करें", "ft": "को समुई के सबसे सुंदर व्यू-पॉइंट पर थाई और यूरोपीय किचन।", "fv": "आइए", "fc": "संपर्क", "ff": "हमें फ़ॉलो करें"}, "ar": {"nava": "المبالغ", "navb": "طريقة الشراء", "navt": "الشروط", "kick": "قسيمة هدية", "h1": "هدية العشاء المثالية في كو ساموي", "sub": "فاجئوا من تحبون بأمسية لا تُنسى في Cocoon Viewpoint: إطلالة على الغروب، ومطبخ راقٍ، وأجواء مميزة حقًا.", "bwa": "اشترِ عبر واتساب", "btg": "اشترِ عبر تيليغرام", "c1": "تُرسل كملف إلكتروني", "c2": "صالحة لمدة شهرين", "ah": "اختر مبلغ القسيمة", "ap": "اختر مبلغًا ثم راسلنا عبر واتساب أو تيليغرام للشراء.", "thb": "بات", "sel": "اختر", "hh": "طريقة الشراء", "s1": "اختر قيمة القسيمة.", "s2": "اضغط على واتساب أو تيليغرام وراسلنا.", "s3": "يؤكد مديرنا التفاصيل ويرسل تعليمات الدفع.", "s4": "بعد الدفع نرسل لك قسيمة الهدية كملف إلكتروني يمكنك تحويله إلى المستلم.", "th": "الشروط والأحكام", "t1": "يجب إبراز القسيمة عند استخدامها.", "t2": "يُنصح بالحجز مسبقًا، خاصة في الموسم المزدحم.", "t3": "تعامل مع القسيمة كأنها نقد؛ قد لا نتمكن من استبدالها إذا فُقدت أو حُذفت.", "t4": "لا يمكن استبدالها بالنقد وغير قابلة للاسترداد.", "t5": "الرصيد المتبقي غير قابل للاسترداد ولن يُدفع نقدًا.", "t6": "للاستخدام مرة واحدة.", "t7": "صالحة لمدة شهرين من تاريخ الشراء.", "fh": "أهدِ أمسية لا تُنسى", "fp": "راسلنا عبر واتساب أو تيليغرام وسيتولى مديرنا الباقي.", "navh": "المطعم", "res": "احجز طاولة", "book": "احجز", "ft": "مطبخ تايلندي وأوروبي في أفضل نقطة إطلالة في كو ساموي.", "fv": "زيارتنا", "fc": "التواصل", "ff": "تابعونا"}};
+ var en={},sel=document.getElementById('lang'),els=document.querySelectorAll('[data-i]'),RTL={he:1,ar:1};
+ function ft(e){if(e.children.length){var n=e.firstChild;while(n&&n.nodeType!==3)n=n.nextSibling;return n}return null}
+ function gt(e){var n=ft(e);return e.children.length?(n?n.data:''):e.textContent}
+ function pt(e,v){if(e.children.length){var n=ft(e);if(n)n.data=v}else e.textContent=v}
+ Array.prototype.forEach.call(els,function(e){var k=e.getAttribute('data-i');if(!(k in en))en[k]=gt(e)});
+ function set(l){var d=l==='en'?en:T[l];document.documentElement.lang=l;document.documentElement.dir=RTL[l]?'rtl':'ltr';
+  Array.prototype.forEach.call(els,function(e){var k=e.getAttribute('data-i');pt(e,(d[k]!==undefined?d[k]:en[k]))})}
+ sel.addEventListener('change',function(){set(sel.value)});
+
+ try{document.body.classList.add('ny','nopromo','gift')}catch(e){}
+ /* drawer */
+ var dr=document.getElementById('drawer'),bg=document.getElementById('burger');
+ function setD(o){dr.classList.toggle('open',o);bg.setAttribute('aria-expanded',o?'true':'false')}
+ bg.addEventListener('click',function(){setD(true)});
+ document.getElementById('dclose').addEventListener('click',function(){setD(false)});
+ Array.prototype.forEach.call(dr.querySelectorAll('a'),function(a){a.addEventListener('click',function(){setD(false)})});
+
+ /* booking window: RestoPlace widget in an iframe, same as the main page */
+ var ov=document.getElementById('ov'),rpf=document.getElementById('rpframe'),rpfail=document.getElementById('rpfail'),rpo=document.getElementById('rpopen'),lastFocus=null;
+ var RP='https://www.restoplace.ws/?address=941eae88750bd5531e16';
+ function rpUrl(frame){
+  var u=RP+(frame?'&iframe=1':'');
+  try{var q=location.search.replace(/^\?/,'');if(q){q=q.split('&').filter(function(x){return x&&!/^(iframe|source|address|date|roistat|open|nypopup)=/i.test(x)}).join('&');if(q)u+='&'+q}}catch(e){}
+  try{var rv=window.roistat&&window.roistat.getVisit&&window.roistat.getVisit();if(rv)u+='&roistat='+encodeURIComponent(rv)}catch(e){}
+  try{var h=location.hostname;if(h&&h.indexOf('.')>0&&frame)u+='&source='+encodeURIComponent(h)}catch(e){}
+  return u;
+ }
+ var IOS=/iphone|ipod|ipad/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ function openM(){
+  if(IOS){window.open(rpUrl(false),'_blank','noopener');return}
+  lastFocus=document.activeElement;
+  rpfail.hidden=true;rpf.hidden=false;
+  var u=rpUrl(true);rpo.href=rpUrl(false);
+  if(rpf.getAttribute('src')!==u)rpf.setAttribute('src',u);
+  ov.classList.add('open');document.body.style.overflow='hidden';
+  setTimeout(function(){document.getElementById('dx').focus()},30);
+ }
+ function closeM(){ov.classList.remove('open');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+ document.addEventListener('securitypolicyviolation',function(e){if(/frame|child/.test(e.violatedDirective||'')&&/restoplace/.test(e.blockedURI||'')){rpf.hidden=true;rpfail.hidden=false}});
+ window.addEventListener('message',function(e){if(e.data==='closemodal')closeM()});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-open="book"]'),function(b){b.addEventListener('click',function(){openM()})});
+ document.getElementById('dx').addEventListener('click',closeM);
+ ov.addEventListener('click',function(e){if(e.target===ov)closeM()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(ov.classList.contains('open'))closeM();setD(false)}});
+
+ })();
+</script>
+<!-- /CC gift v1 -->
