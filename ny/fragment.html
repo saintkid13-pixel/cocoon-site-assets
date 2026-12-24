@@ -1,0 +1,572 @@
+<!-- CC ny v1 -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=DM+Sans:opsz,wght@9..40,400..700&family=Jost:wght@400..700&family=Lora:wght@400..700&family=Manrope:wght@400..700&family=Noto+Sans+Hebrew:wght@400..700&family=Noto+Serif+Hebrew:wght@400..700&family=Noto+Sans+Arabic:wght@400..700&family=Noto+Naskh+Arabic:wght@400..700&family=Noto+Sans+Devanagari:wght@400..700&family=Noto+Serif+Devanagari:wght@400..700&family=Noto+Sans+SC:wght@400..700&family=Noto+Serif+SC:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--fh:"Fraunces";--fb:"DM Sans";--fbtn:"Jost";--cream:#FDFBF5;--ink:#332F1B;--ink2:#2a2716;--timber:#6A4531;--moss:#7E783A;--sand:#BDA779;--amber:#BDA779;--amber-d:#6A4531;--line:rgba(253,251,245,.22);--max:1240px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--fb),system-ui,-apple-system,Segoe UI,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;font-size:17px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.ti b,.score b,.tile .cap b,.cu h3{font-family:var(--fh),Georgia,serif;font-weight:500;letter-spacing:-.012em;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 96}
+h1,h2,h3{line-height:1.08;margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.eyebrow{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--amber-d)}
+.dark .eyebrow,.hero .eyebrow,.timberbg .eyebrow{color:var(--sand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid transparent;font:500 14px/1 var(--fbtn),sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:transform .15s,background .2s,color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.nav a:focus-visible,.pill:focus-visible,select:focus-visible,input:focus-visible,.slot:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.btn-primary{background:var(--cream);color:var(--timber)}
+.btn-primary:hover{background:#fff}
+.btn-dark{background:var(--timber);color:var(--cream)}
+.btn-dark:hover{background:#4d3223}
+.btn-ghost{border-color:rgba(248,241,228,.55);color:var(--cream);background:rgba(0,0,0,.18)}
+.btn-ghost:hover{background:rgba(0,0,0,.35)}
+.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-line:hover{background:var(--ink);color:var(--cream)}
+
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s}
+.hdr{background:var(--timber);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.hdr .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.hdr .logo img{height:34px;width:auto}
+.nav{display:flex;gap:26px;margin-left:auto;align-items:center}
+.nav a{color:var(--cream);text-decoration:none;font-size:15px;opacity:.92}
+.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.nav .ny{border:1px solid rgba(253,251,245,.6);border-radius:999px;padding:7px 14px;opacity:1}.nav .ny:hover{background:var(--cream);color:var(--timber);text-decoration:none}
+.hdr .btn{min-height:42px;padding:0 20px;font-size:15px}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:10px;width:46px;height:46px;color:var(--cream);cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:var(--cream);margin:5px auto}
+.drawer{position:fixed;inset:0;background:rgba(20,15,11,.97);z-index:70;display:none;flex-direction:column;padding:96px 28px 28px;gap:6px}
+.drawer.open{display:flex}
+.drawer a.l{color:var(--cream);text-decoration:none;font-size:26px;padding:12px 0;border-bottom:1px solid var(--line)}
+.drawer .x{position:absolute;top:18px;right:20px;background:none;border:1px solid var(--line);color:var(--cream);width:46px;height:46px;border-radius:10px;font-size:22px;cursor:pointer}
+
+/* hero */
+.hero{position:relative;background:var(--timber);padding:90px 14px 14px;color:var(--cream)}
+.hero .frame{position:relative;border-radius:30px;overflow:hidden;min-height:calc(100svh - 176px);display:flex;align-items:flex-end;isolation:isolate}
+.hero .frame>img.bg,.hero .frame>video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2}
+.hero .frame::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(30,22,10,.55) 0%,rgba(30,22,10,.18) 62%,rgba(30,22,10,.05) 100%),linear-gradient(180deg,rgba(30,22,10,.4) 0%,rgba(30,22,10,.1) 30%,rgba(30,22,10,.2) 52%,rgba(30,22,10,.82) 100%)}
+.hero h1,.hero .sub{text-shadow:0 2px 24px rgba(20,14,6,.45)}
+.hero .inner{width:100%;padding-bottom:40px;padding-top:110px}
+.hero h1{font-size:clamp(42px,6.6vw,92px);max-width:13ch;font-weight:400}
+.hero .sub{font-size:clamp(17px,1.7vw,21px);max-width:44ch;margin:18px 0 28px;opacity:.95}
+.sunnow{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;border:1px solid rgba(253,251,245,.45);border-radius:999px;padding:8px 16px;background:rgba(0,0,0,.28);margin-bottom:22px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--sand);box-shadow:0 0 0 4px rgba(189,167,121,.3)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.bar{margin-top:26px;display:inline-grid;grid-template-columns:auto auto;gap:6px;background:rgba(253,251,245,.97);color:var(--ink);border-radius:999px;padding:6px 6px 6px 24px;align-items:center;box-shadow:0 14px 38px rgba(0,0,0,.32)}
+.bar label{display:flex;flex-direction:column;justify-content:center;padding:0 14px 0 0;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7a6a4c;gap:1px;line-height:1.1}
+.bar input{font:500 16px var(--fb),sans-serif;border:0;background:transparent;color:var(--ink);padding:0;min-height:24px;width:156px;cursor:pointer}
+.bar input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.75}
+.bar .btn{min-height:46px;border-radius:999px;padding:0 8px 0 22px;font-size:13px;gap:12px;background:var(--timber);color:var(--cream);box-shadow:0 6px 16px rgba(106,69,49,.35);transition:background .25s,transform .25s,box-shadow .25s}
+.bar .btn::after{content:"\2192";display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sand);color:var(--ink);font-size:16px;letter-spacing:0;transition:transform .25s}
+.bar .btn:hover{background:#4d3223;transform:translateY(-1px);box-shadow:0 10px 22px rgba(106,69,49,.45)}
+.bar .btn:hover::after{transform:translateX(3px)}
+.vslot{position:absolute;right:18px;bottom:18px;background:rgba(0,0,0,.45);color:var(--cream);border:1px solid rgba(253,251,245,.4);border-radius:999px;padding:6px 14px;font-size:12.5px}
+
+/* trust */
+.trust{background:var(--timber);color:var(--cream);border-top:1px solid rgba(253,251,245,.15)}
+.trust .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:22px 22px;padding-top:28px;padding-bottom:28px;align-items:center}
+.ti span{max-width:none}
+.ti{min-width:0}
+@media(max-width:1180px){.trust .wrap{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.trust .wrap{grid-template-columns:1fr;gap:16px}.ti img.aw.lla{width:100px;height:auto;background:#fff;border-radius:10px;padding:4px 6px;margin:0}
+.ti img.aw.tc{width:56px;margin:0}
+.ti img.aw.ta{width:56px;margin:0}
+.ti img.aw{width:64px;height:auto;flex:none;margin:-8px -10px -8px 0}
+.ti span.sub{font-size:12px}}
+.ti{display:flex;align-items:center;gap:14px}
+.ti b{font-size:30px;font-weight:500;letter-spacing:-.02em}
+.ti span{font-size:14px;line-height:1.3;opacity:.82;max-width:22ch}
+.ti span.sub{font-size:12.5px;opacity:.65;margin-top:2px}
+.stars{color:var(--amber);letter-spacing:2px;font-size:15px}
+.ti .ic{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--amber);font-size:13px;font-weight:600}
+
+/* sections */
+section{position:relative}
+.sec{padding:104px 0}
+.sec h2{font-size:clamp(32px,4.4vw,58px);max-width:18ch}
+.lead{font-size:19px;max-width:52ch;margin:18px 0 0;color:#4a4128}
+.dark{background:var(--ink);color:var(--cream)}
+.sandbg{background:var(--sand);color:var(--ink)}.sandbg .eyebrow{color:var(--timber)}.sandbg .lead{color:#3d3720}.sandbg .vc h3{color:var(--timber)}.sandbg .vc,.sandbg .visit{border-color:rgba(51,47,27,.28)}.sandbg .vc a{color:var(--ink)}.sandbg .vc small{opacity:.8}.sandbg .btn-line{border-color:var(--ink);color:var(--ink)}.sandbg .btn-line:hover{background:var(--ink);color:var(--cream)}
+.timberbg{background:var(--timber);color:var(--cream)}.timberbg .lead{color:rgba(253,251,245,.85)}
+.dark .lead{color:rgba(248,241,228,.78)}
+
+/* sunset */
+.sun3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.tile{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;color:var(--cream);isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}
+.tile:hover img{transform:scale(1.04)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.78))}
+.tile .cap{position:absolute;left:22px;right:22px;bottom:20px}
+.tile .cap small{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+.tile .cap b{font-size:24px;font-weight:500;display:block;line-height:1.15}
+.tile .cap p{margin:6px 0 0;font-size:15px;opacity:.9}
+.tip{margin-top:30px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+.tipbox{border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.tipbox h3{font-size:22px;margin-bottom:8px}
+.tipbox p{margin:0;opacity:.85;font-size:16px}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px 10px;margin-top:14px}
+.months div{font-size:14px;border-top:1px solid var(--line);padding-top:8px}
+.months b{display:block;font-weight:500;font-size:17px}
+.months em{font-style:normal;opacity:.6;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.months .cur b{color:var(--amber)}
+
+/* dishes */
+.dish{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.dish figure{margin:0}
+.dish .ph{border-radius:16px;overflow:hidden;aspect-ratio:1/1}
+.dish img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.dish figure:hover img{transform:scale(1.05)}
+.dish figcaption{padding:10px 2px 0;font-size:15.5px;font-weight:500}
+.dish figcaption span{display:block;font-weight:400;font-size:14px;color:#5a4a2e}
+.dnote{margin-top:26px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid rgba(51,47,27,.18);padding-top:22px}
+.dnote p{margin:0;max-width:60ch;color:#4a4128}
+
+/* visit */
+.visit{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line)}
+.vc{padding:28px 28px 28px 0;border-bottom:1px solid var(--line)}
+.vc:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid var(--line)}
+.vc h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:500;margin-bottom:12px}
+.vc p{margin:0 0 6px;font-size:17px}
+.vc small{display:block;opacity:.65;font-size:14px;margin-top:6px}
+.vc a{color:var(--cream);text-underline-offset:4px}
+.todo{background:#f6d77a;color:#3b2a00;border-radius:6px;padding:1px 8px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.map{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+
+/* reviews */
+.rev{display:grid;grid-template-columns:.8fr 1.6fr;gap:44px;align-items:start;margin-top:40px}
+.score{border:1px solid rgba(51,47,27,.18);border-radius:20px;padding:30px}
+.score b{font-size:78px;font-weight:500;letter-spacing:-.04em;line-height:1}
+.score .stars{display:block;margin:8px 0 6px;font-size:20px}
+.score p{margin:0;color:#4a4128;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:1px solid rgba(51,47,27,.25);border-radius:999px;padding:6px 14px;font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{margin:0;border:1px solid rgba(106,69,49,.22);border-radius:16px;padding:24px;min-height:210px;display:flex;flex-direction:column;justify-content:flex-start;gap:14px;background:#fff}
+.card .stars{font-size:14px}
+.card blockquote{margin:0}
+.card .q{font-size:16.5px;line-height:1.55;color:#4a4128}
+.card .by{font-size:14px;color:#5a4a2e;margin-top:auto;padding-top:6px}
+
+/* occasions */
+.occ{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.occ .ph{border-radius:22px;overflow:hidden;aspect-ratio:5/4}
+.occ .ph img{width:100%;height:100%;object-fit:cover}
+.olist{list-style:none;padding:0;margin:26px 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.olist li{border:1px solid rgba(253,251,245,.3);border-radius:14px;padding:14px 16px;font-size:16.5px}
+.olist li.ny a{color:var(--sand);text-decoration:none;font-weight:500}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:36px}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+
+/* final */
+.final{position:relative;color:var(--cream);text-align:center;isolation:isolate;padding:130px 0}
+.final>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.final::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(30,22,10,.62)}
+.final h2{margin:0 auto;max-width:16ch;font-size:clamp(34px,5vw,64px)}
+.final p{max-width:46ch;margin:18px auto 30px;font-size:19px;opacity:.92}
+.final .ctas{justify-content:center}
+footer{background:#26230f;color:rgba(248,241,228,.78);padding:56px 0 110px;font-size:15.5px}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:34px}
+footer img{height:40px;margin-bottom:14px}
+footer h4{margin:0 0 10px;font-weight:500;color:var(--cream);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+footer p{margin:0 0 4px}
+footer a{text-underline-offset:4px}
+
+/* sticky mobile bar */
+.mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(38,35,15,.97);backdrop-filter:blur(10px);padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:10px;border-top:1px solid var(--line)}
+.mbar .btn{flex:1;min-height:50px}
+
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(10,7,5,.72);z-index:90;display:none;align-items:center;justify-content:center;padding:18px}
+.ov.open{display:flex}
+.dlg{background:var(--cream);color:var(--ink);border-radius:22px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:30px 30px 26px;position:relative}
+.dlg h3{font-size:30px;margin-bottom:4px}
+.dlg .x{position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(51,47,27,.25);background:none;font-size:20px;cursor:pointer}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 10px}
+.row label,.fld{display:flex;flex-direction:column;gap:5px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5a4a2e}
+.row input,.row select,.fld input{font:500 17px var(--fb),sans-serif;border:1px solid rgba(51,47,27,.3);border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink);min-height:48px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 18px}
+.slot{border:1px solid rgba(51,47,27,.3);background:#fff;border-radius:12px;min-height:50px;font:500 16px var(--fb),sans-serif;cursor:pointer;color:var(--ink);position:relative}
+.slot[aria-pressed="true"]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.slot[disabled]{opacity:.38;text-decoration:line-through;cursor:not-allowed}
+.slot small{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-d);font-weight:600;margin-top:-2px}
+.slot[aria-pressed="true"] small{color:var(--amber)}
+.legend{font-size:14px;color:#5a4a2e;margin:0 0 14px}
+.demo{background:#f6d77a;color:#3b2a00;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+.sum{background:#fff;border-radius:14px;padding:16px 18px;margin:16px 0;font-size:17px}
+.dlg .btn{width:100%}
+.dlg.rp{width:min(900px,100%);height:min(780px,calc(100dvh - 76px));max-height:none;padding:0;overflow:hidden;background:#fff;margin-top:38px}
+.dlg.rp [hidden]{display:none!important}
+.dlg.rp iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.rpx{position:absolute;top:10px;right:14px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid rgba(253,251,245,.45);background:rgba(10,7,5,.5);color:var(--cream);font-size:22px;line-height:1;cursor:pointer}
+.rpfail{padding:34px 30px;max-width:520px}.rpfail p{margin:10px 0 18px;color:#5a4a2e}
+@media (max-width:940px){.ov{padding:0}.dlg.rp{width:100%;height:calc(100dvh - 48px);margin-top:48px;border-radius:18px 18px 0 0}.rpx{top:4px;right:8px}}
+
+/* review overlay */
+.note{display:none;position:absolute;z-index:40;left:16px;top:14px;max-width:min(520px,calc(100% - 32px));background:#f6d77a;color:#3b2a00;font-size:13.5px;line-height:1.35;padding:7px 12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.3);font-weight:500}
+.note b{background:#3b2a00;color:#f6d77a;border-radius:50%;display:inline-grid;place-items:center;width:20px;height:20px;font-size:12px;margin-right:7px}
+body.review .note{display:block}
+.trust .note{top:auto;bottom:10px}
+body.review .trust{padding-bottom:58px}
+body.review .sec{padding-top:140px}
+body.review .final{padding-top:170px}
+.rtoggle{position:fixed;left:16px;bottom:78px;z-index:80;background:#f6d77a;color:#3b2a00;border:0;border-radius:999px;padding:12px 18px;font:600 14px var(--fb),sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.banner{position:fixed;top:0;left:0;right:0;z-index:100;background:#f6d77a;color:#3b2a00;text-align:center;font-size:13.5px;font-weight:600;padding:6px 14px;display:none}
+body.review .banner{display:block}
+body.review .hdr{top:30px}
+
+@media (max-width:1000px){
+ .nav,.hdr>.wrap>.btn{display:none}.burger{display:block}
+ .sec{padding:76px 0}
+ .sun3{grid-template-columns:1fr;gap:14px}.tile{aspect-ratio:16/11}
+ .tip,.rev,.occ{grid-template-columns:1fr;gap:26px}
+ .dish{grid-template-columns:repeat(2,1fr)}
+ .visit{grid-template-columns:1fr}.vc,.vc:not(:nth-child(3n+1)){padding:22px 0;border-left:0}
+ .cards{grid-template-columns:1fr}
+ .gal{grid-template-columns:repeat(3,1fr)}
+ footer .wrap{grid-template-columns:1fr 1fr}
+ .months{grid-template-columns:repeat(4,1fr)}
+ .mbar{display:flex}
+ .rtoggle{bottom:84px}
+}
+@media (max-width:640px){
+ body.review .hdr{top:44px}
+ .btn{white-space:nowrap;padding:0 18px}
+ .banner{font-size:12px}
+ body{font-size:16.5px}.wrap{padding:0 20px}
+ .hero .inner{padding-bottom:28px}
+ .bar{padding:5px 5px 5px 18px;max-width:100%}
+ .bar label{padding-right:8px}
+ .bar input{width:106px;font-size:14.5px}
+ .bar input::-webkit-calendar-picker-indicator{display:none}
+ .bar{grid-template-columns:minmax(0,1fr) auto}
+ .bar .btn{padding:0 6px 0 14px;gap:7px;font-size:11px;letter-spacing:.04em;min-height:44px}
+ .bar .btn::after{width:28px;height:28px;font-size:14px}
+ .ctas .btn{flex:1}
+ .olist{grid-template-columns:1fr}
+ .slots{grid-template-columns:repeat(3,1fr)}
+ .row{grid-template-columns:1fr}
+ .ti b{font-size:26px}
+ .gal{grid-template-columns:repeat(2,1fr)}
+ footer .wrap{grid-template-columns:1fr}
+ .months{grid-template-columns:repeat(3,1fr)}
+}
+
+/* coming up */
+.cu{padding:44px 0 56px;background:var(--sand)}
+.cuc{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;background:linear-gradient(90deg,rgba(22,15,9,.93) 0%,rgba(22,15,9,.78) 40%,rgba(22,15,9,.55) 78%,rgba(22,15,9,.62) 100%),#160f09 url(https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@fc4979bbafcd83df0f9ae9d95bc83a8530c3c61f/ny/img/fireworks.jpg) 50% 22%/cover no-repeat;color:var(--cream);border-radius:30px;padding:56px 52px;overflow:hidden;isolation:isolate;box-shadow:0 18px 44px rgba(51,47,27,.28)}
+.cuc .wm{display:none}
+.cuc .tag{display:inline-block;background:rgba(22,15,9,.45);border:1px solid rgba(253,251,245,.55);border-radius:999px;padding:6px 14px;font:500 12.5px var(--fbtn);letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+.cuc h3{font-size:clamp(34px,4.6vw,64px);line-height:1.04;font-weight:400}
+.cuc p{margin:14px 0 0;max-width:44ch;font-size:18px;opacity:.9}
+.cuc .d{text-align:right}
+.cuc .d b{text-shadow:0 2px 18px rgba(0,0,0,.55);display:block;font:400 clamp(64px,8vw,120px)/.9 var(--fh),serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;color:var(--sand)}
+.cuc .d span.m{text-shadow:0 1px 12px rgba(0,0,0,.7);display:block;font:500 15px var(--fbtn);letter-spacing:.16em;text-transform:uppercase;margin:8px 0 20px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split .ph{border-radius:26px;overflow:hidden;aspect-ratio:4/5;max-height:640px}
+.split .ph img{width:100%;height:100%;object-fit:cover}
+.split h2{max-width:14ch}
+.split .btn{margin-top:26px}
+.promo{position:fixed;left:0;right:0;bottom:0;z-index:56;background:var(--ink);color:var(--cream);display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 54px 10px 18px;border-top:2px solid var(--sand);font:500 13.5px var(--fbtn);letter-spacing:.12em;text-transform:uppercase}
+.promo b{color:var(--sand);font-weight:600}
+.promo .btn{min-height:38px;padding:0 18px;font-size:12.5px;background:var(--sand);color:var(--ink)}
+.promo .pc{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(253,251,245,.35);background:none;color:var(--cream);font-size:20px;cursor:pointer}
+.promo.off{display:none}
+.wa{position:fixed;right:16px;bottom:84px;z-index:57;width:56px;height:56px;border-radius:50%;background:var(--moss);color:var(--cream);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.35);text-decoration:none}
+.wa svg{width:28px;height:28px;fill:currentColor}
+body.nopromo .wa{bottom:18px}
+footer{padding-bottom:140px}
+@media (max-width:1000px){
+ .cuc{grid-template-columns:1fr;padding:34px 24px;background:linear-gradient(180deg,rgba(22,15,9,.90) 0%,rgba(22,15,9,.70) 55%,rgba(22,15,9,.45) 100%),#160f09 url(https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@fc4979bbafcd83df0f9ae9d95bc83a8530c3c61f/ny/img/fireworks.jpg) 50% 15%/cover no-repeat}.cuc .d{text-align:left}.cu{padding:30px 0 44px}
+ .split{grid-template-columns:1fr;gap:26px}.split .ph{aspect-ratio:4/3}
+ .hero{padding:84px 10px 10px}.hero .frame{border-radius:22px;min-height:calc(100svh - 150px)}
+ .promo{bottom:70px;font-size:12px;padding:8px 52px 8px 12px;gap:10px;justify-content:flex-start}
+ .promo .long{display:none}
+ .wa{display:none}body.review .promo .note{display:none}.promo>span:first-child{white-space:nowrap;font-size:11.5px;letter-spacing:.08em}
+ .rtoggle{bottom:136px;left:16px}
+}
+body.review .hero{padding-top:120px}
+@media (max-width:640px){body.review .hero{padding-top:134px}}
+body.review .hero .note{top:16px}
+
+.vwrap{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#241b10}
+.vwrap video::-webkit-media-controls,.vwrap video::-webkit-media-controls-start-playback-button,.vwrap video::-webkit-media-controls-overlay-play-button,.vwrap video::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none}
+.vwrap.still video{animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.vwrap video{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.vpause{position:absolute;z-index:3;inset-inline-end:16px;top:16px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(253,251,245,.55);background:rgba(0,0,0,.4);color:var(--cream);font-size:11px;letter-spacing:-1px;cursor:pointer}
+.vpause[aria-pressed="true"]{letter-spacing:0;font-size:13px}
+.lang{appearance:none;-webkit-appearance:none;background:transparent;color:var(--cream);border:1px solid rgba(253,251,245,.5);border-radius:999px;height:42px;padding:0 34px 0 16px;font:500 13px var(--fbtn),sans-serif;letter-spacing:.08em;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23FDFBF5' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+html[lang=ru]{--fh:"Lora";--fb:"Manrope";--fbtn:"Jost"}
+html[lang=he]{--fh:"Noto Serif Hebrew";--fb:"Noto Sans Hebrew";--fbtn:"Noto Sans Hebrew"}
+html[lang=ar]{--fh:"Noto Naskh Arabic";--fb:"Noto Sans Arabic";--fbtn:"Noto Sans Arabic"}
+html[lang=hi]{--fh:"Noto Serif Devanagari";--fb:"Noto Sans Devanagari";--fbtn:"Noto Sans Devanagari"}
+html[lang=zh]{--fh:"Noto Serif SC";--fb:"Noto Sans SC";--fbtn:"Noto Sans SC"}
+html[lang=ar] *,html[lang=hi] *{letter-spacing:0!important}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=hi] h1,html[lang=hi] h2,html[lang=hi] h3{line-height:1.3}
+[dir=rtl] .lang{padding:0 16px 0 34px;background-position:left 14px center}
+.lang option{color:#332F1B;background:#FDFBF5}
+.nav{margin-left:0;margin-inline-start:auto}
+[dir=rtl] .hero h1{max-width:11ch;font-size:clamp(40px,5.6vw,80px)}
+@media (max-width:1000px){
+ .hero .frame>img.bg{display:none}
+ .hdr .lang{margin-inline-start:auto;height:44px}.hdr .burger{margin-left:0;margin-inline-start:10px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== New Year page ===== */
+body.ny{padding-bottom:0}
+.nyh{position:relative;background:var(--timber);padding:90px 14px 14px;color:var(--cream)}
+.nyh .frame{position:relative;border-radius:30px;overflow:hidden;min-height:calc(100svh - 104px);display:flex;align-items:flex-end;isolation:isolate;background:#160f09}
+.nyh .frame>img.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:-4;transform:scale(1.04);animation:kb 26s ease-in-out infinite alternate}
+.nyh .frame::after{content:"";position:absolute;inset:0;z-index:-3;background:linear-gradient(90deg,rgba(22,15,9,.78) 0%,rgba(22,15,9,.42) 55%,rgba(22,15,9,.18) 100%),linear-gradient(180deg,rgba(22,15,9,.35) 0%,rgba(22,15,9,.05) 35%,rgba(22,15,9,.35) 60%,rgba(22,15,9,.9) 100%)}
+.fwc{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;mix-blend-mode:screen}
+.burst{position:absolute;z-index:-1;width:clamp(150px,22vw,330px);aspect-ratio:1;pointer-events:none;opacity:0;background:center/contain no-repeat;animation:bst 8s ease-out infinite;mix-blend-mode:screen}
+.burst.b1{top:7%;inset-inline-end:7%;background-image:url(https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@fc4979bbafcd83df0f9ae9d95bc83a8530c3c61f/ny/img/burst-cream.png);animation-delay:.6s}
+.burst.b2{top:24%;inset-inline-end:30%;width:clamp(110px,15vw,230px);background-image:url(https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@fc4979bbafcd83df0f9ae9d95bc83a8530c3c61f/ny/img/burst-gold.png);animation-delay:3.1s}
+.burst.b3{top:5%;inset-inline-start:34%;width:clamp(120px,17vw,260px);background-image:url(https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@fc4979bbafcd83df0f9ae9d95bc83a8530c3c61f/ny/img/burst-gold.png);animation-delay:5.4s}
+@keyframes bst{0%{transform:scale(.12) rotate(0);opacity:0}7%{opacity:.95}34%{transform:scale(1) rotate(10deg);opacity:.9}62%{transform:scale(1.1) rotate(16deg);opacity:0}100%{opacity:0}}
+.nyh .inner{width:100%;padding-bottom:44px;padding-top:110px;position:relative}
+.nyh .kick{display:inline-flex;align-items:center;gap:10px;font:500 13.5px var(--fbtn);letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(253,251,245,.5);border-radius:999px;padding:8px 18px;background:rgba(0,0,0,.28);margin-bottom:22px}
+.nyh h1{font-size:clamp(46px,7.6vw,112px);max-width:12ch;font-weight:400;text-shadow:0 2px 28px rgba(20,14,6,.5)}
+.nyh .sub{font-size:clamp(19px,2.2vw,28px);margin:16px 0 30px;font-family:var(--fh),Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 96;font-style:italic;color:var(--sand);text-shadow:0 2px 20px rgba(20,14,6,.5)}
+.nyh .depl{margin:18px 0 0;font-size:15.5px;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips span{font-size:13.5px;letter-spacing:.06em;border:1px solid rgba(253,251,245,.4);border-radius:999px;padding:7px 16px;background:rgba(0,0,0,.22)}
+.nyh .btn-primary{min-height:54px;padding:0 32px}
+/* countdown */
+.cdw{position:relative;overflow:hidden;padding:84px 0 92px;text-align:center;isolation:isolate}
+.cdw .fwc{opacity:.8;z-index:0}
+.cdw .wrap{position:relative;z-index:1}
+.cdw h2{font-size:clamp(26px,3.4vw,44px);font-weight:400;max-width:22ch;margin:0 auto}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:900px;margin:40px auto 0}
+.cd .cell{border:1px solid rgba(189,167,121,.55);border-radius:24px;padding:26px 8px 20px;background:rgba(253,251,245,.04)}
+.cd b{display:block;font:400 clamp(44px,8vw,104px)/1 var(--fh),serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;color:var(--sand);font-variant-numeric:tabular-nums;direction:ltr}
+.cd em{display:block;margin-top:12px;font:500 13px var(--fbtn);letter-spacing:.18em;text-transform:uppercase;font-style:normal;opacity:.85}
+.cdone{display:none;font:400 clamp(40px,7vw,88px)/1.05 var(--fh),serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;color:var(--sand);margin-top:34px}
+.cdw.done .cd{display:none}.cdw.done .cdone{display:block}
+/* programme */
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
+.pc{background:rgba(189,167,121,.16);border:1px solid rgba(51,47,27,.12);border-radius:24px;padding:28px 24px 26px;transition:transform .25s,background .25s}
+.pc:hover{transform:translateY(-3px);background:rgba(189,167,121,.26)}
+.pc img{width:54px;height:54px;margin-bottom:18px}
+.pc h3{font-size:22px;font-weight:500;line-height:1.15;margin-bottom:10px}
+.pc p{margin:0;font-size:16px;color:#4a432a}
+.progcta{text-align:center;margin-top:46px}
+.sec.pro h2{max-width:20ch}
+/* gallery */
+.ngal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.ngal figure{margin:0;border-radius:22px;overflow:hidden;aspect-ratio:2/3;background:#2a2716}
+.ngal img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.ngal figure:hover img{transform:scale(1.04)}
+.nyfinal{position:relative;overflow:hidden}
+.nyfinal .fwc{z-index:-1}
+.nyfinal p.dl{margin:18px auto 28px}
+footer{padding-bottom:56px}
+.nav a.cur{text-decoration:underline;text-underline-offset:5px}
+@media (max-width:1000px){
+ .prog{grid-template-columns:repeat(2,1fr)}
+ .nyh{padding:84px 10px 10px}.nyh .frame{border-radius:22px;min-height:calc(100svh - 150px)}
+ .nyh .inner{padding-top:90px;padding-bottom:30px}
+ footer{padding-bottom:110px}
+}
+@media (max-width:640px){
+ .prog{grid-template-columns:1fr}
+ .cd{gap:8px}.cd .cell{border-radius:16px;padding:18px 2px 14px}.cd em{font-size:10.5px;letter-spacing:.1em}
+ .ngal{grid-template-columns:1fr}.ngal figure{aspect-ratio:4/5}
+ .cdw{padding:60px 0 64px}
+ .chips span{font-size:12.5px;padding:6px 13px}
+ .nyh h1{font-size:clamp(40px,12.5vw,64px)}
+}
+[dir=rtl] .nyh .sub{font-style:normal}
+[dir=rtl] .nyh h1{max-width:11ch}
+html[lang=ar] .cd em,html[lang=ar] .nyh .kick{letter-spacing:0!important}
+@media (prefers-reduced-motion:reduce){.burst{display:none}.fwc{display:none}.nyh .frame>img.pic{transform:none}}
+[id]{scroll-margin-top:84px}
+html[lang=zh] .sec h2,html[lang=zh] .final h2{max-width:none}
+
+</style>
+<header class="hdr" id="hdr">
+ <div class="wrap">
+  <a class="logo" href="https://cocoon-samui.com/" aria-label="Cocoon Viewpoint Restaurant"><img src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@fc4979bbafcd83df0f9ae9d95bc83a8530c3c61f/ny/img/logo.svg" alt="Cocoon Viewpoint Restaurant"></a>
+  <nav class="nav" aria-label="Main">
+   <a href="#program" data-i="navp">The evening</a>
+   <a href="#gallery" data-i="navg">Gallery</a>
+   <a href="https://cocoon-samui.com/" rel="noopener" data-i="navh">Restaurant</a>
+  </nav>
+  <select class="lang" id="lang" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="de">DE</option><option value="he">עב</option><option value="ru">RU</option><option value="it">IT</option><option value="es">ES</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select>
+  <button class="btn btn-primary" data-open="book" data-i="book">Book</button>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+ </div>
+</header>
+
+<div class="drawer" id="drawer" role="dialog" aria-label="Menu">
+ <button class="x" id="dclose" aria-label="Close menu">&times;</button>
+ <a class="l" href="#program" data-i="navp">The evening</a><a class="l" href="#gallery" data-i="navg">Gallery</a>
+ <a class="l" href="https://cocoon-samui.com/" rel="noopener" data-i="navh">Restaurant</a>
+</div>
+
+<main id="top">
+<section class="nyh" aria-label="New Year's Eve 2027">
+ <div class="frame">
+  <img class="pic" src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@fc4979bbafcd83df0f9ae9d95bc83a8530c3c61f/ny/img/hero.jpg" alt="" aria-hidden="true">
+  <canvas class="fwc" id="fw1" aria-hidden="true"></canvas>
+  <span class="burst b1" aria-hidden="true"></span><span class="burst b2" aria-hidden="true"></span><span class="burst b3" aria-hidden="true"></span>
+  <div class="wrap inner">
+   <span class="kick" data-i="kick">31 December · 9 PM – 1 AM</span>
+   <h1 data-i="h1">New Year's Eve 2027</h1>
+   <p class="sub" data-i="sub">Celebrate at the Top!</p>
+   <div class="ctas"><button class="btn btn-primary" data-open="book" data-i="rbtn">Reserve your table</button><a class="btn btn-ghost" href="https://wa.me/66935861777" rel="noopener" data-i="wa">Ask on WhatsApp</a></div>
+   <p class="depl" data-i="dep">Free entry · 3,500 THB deposit, fully redeemable</p>
+   <div class="chips"><span data-i="c1">Midnight fireworks view</span><span data-i="c2">Live music</span><span data-i="c3">A gift for every guest</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="cdw dark" id="countdown" aria-label="Countdown">
+ <canvas class="fwc" id="fw2" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <h2 data-i="cdt">Countdown to the New Year celebration</h2>
+  <div class="cd" id="cd" role="timer" aria-live="off">
+   <div class="cell"><b id="cdD">--</b><em data-i="tdd">Days</em></div>
+   <div class="cell"><b id="cdH">--</b><em data-i="thh">Hours</em></div>
+   <div class="cell"><b id="cdM">--</b><em data-i="tmm">Minutes</em></div>
+   <div class="cell"><b id="cdS">--</b><em data-i="tss">Seconds</em></div>
+  </div>
+  <div class="cdone" data-i="cdone">Happy New Year!</div>
+ </div>
+</section>
+
+<section class="sec pro" id="program">
+ <div class="wrap">
+  <span class="eyebrow" data-i="kick">31 December · 9 PM – 1 AM</span>
+  <h2 data-i="evh" style="margin-top:14px">An evening of magic and celebration</h2>
+  <div class="prog">
+   <article class="pc"><img src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@fc4979bbafcd83df0f9ae9d95bc83a8530c3c61f/ny/img/ic-ca.svg" alt="" aria-hidden="true"><h3 data-i="f1t">Free entry · 3,500 THB deposit</h3><p data-i="f1p">There's no ticket or program fee. A 3,500 THB deposit is fully redeemable for food and drinks.</p></article>
+   <article class="pc"><img src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@fc4979bbafcd83df0f9ae9d95bc83a8530c3c61f/ny/img/ic-pa.svg" alt="" aria-hidden="true"><h3 data-i="f2t">Festive atmosphere</h3><p data-i="f2p">Step into a magical New Year's Eve filled with festive energy, beautiful views and unforgettable moments at Cocoon.</p></article>
+   <article class="pc"><img src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@fc4979bbafcd83df0f9ae9d95bc83a8530c3c61f/ny/img/ic-ka.svg" alt="" aria-hidden="true"><h3 data-i="f3t">Live music</h3><p data-i="f3p">Enjoy the evening with live performances of your favorite holiday songs, brought to life by our talented vocalists.</p></article>
+   <article class="pc"><img src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@fc4979bbafcd83df0f9ae9d95bc83a8530c3c61f/ny/img/ic-gi.svg" alt="" aria-hidden="true"><h3 data-i="f4t">Kids' animator</h3><p data-i="f4p">Relax and celebrate while our professional animators care for your little ones. Kids' activities run from 9 PM to 11:30 PM.</p></article>
+   <article class="pc"><img src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@fc4979bbafcd83df0f9ae9d95bc83a8530c3c61f/ny/img/ic-gift.svg" alt="" aria-hidden="true"><h3 data-i="f5t">Memorable gifts</h3><p data-i="f5p">Every guest will receive a special gift from Cocoon.</p></article>
+   <article class="pc"><img src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@fc4979bbafcd83df0f9ae9d95bc83a8530c3c61f/ny/img/ic-vi.svg" alt="" aria-hidden="true"><h3 data-i="f6t">Immersive show</h3><p data-i="f6p">Be part of the party. Guests will be invited to join in and become the stars of the show.</p></article>
+   <article class="pc"><img src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@fc4979bbafcd83df0f9ae9d95bc83a8530c3c61f/ny/img/ic-fw.svg" alt="" aria-hidden="true"><h3 data-i="f7t">Midnight fireworks</h3><p data-i="f7p">At midnight, witness a breathtaking view of Samui's fireworks displays lighting up the night sky.</p></article>
+   <article class="pc"><img src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@fc4979bbafcd83df0f9ae9d95bc83a8530c3c61f/ny/img/ic-pop.svg" alt="" aria-hidden="true"><h3 data-i="f8t">Prize giveaway</h3><p data-i="f8p">Every guest will receive a chance to win exciting prizes in our exclusive New Year's raffle.</p></article>
+   </div>
+  <div class="progcta"><button class="btn btn-dark" data-open="book" data-i="rbtn">Reserve your table</button></div>
+ </div>
+</section>
+
+<section class="sec timberbg" id="gallery">
+ <div class="wrap">
+  <h2 data-i="gh">A glimpse of the night to come</h2>
+  <p class="lead" style="max-width:62ch;margin:18px 0 0;font-size:18.5px" data-i="gp">Explore the enchanting decor, festive dishes and stunning views that make Cocoon the perfect place for a New Year's celebration. Let these images give you a taste of the atmosphere awaiting you.</p>
+  <div class="ngal">
+   <figure><img src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@fc4979bbafcd83df0f9ae9d95bc83a8530c3c61f/ny/img/night1.jpg" alt="" loading="lazy"></figure>
+   <figure><img src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@fc4979bbafcd83df0f9ae9d95bc83a8530c3c61f/ny/img/night2.jpg" alt="" loading="lazy"></figure>
+   <figure><img src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@fc4979bbafcd83df0f9ae9d95bc83a8530c3c61f/ny/img/night3.jpg" alt="" loading="lazy"></figure>
+  </div>
+ </div>
+</section>
+
+<section class="final nyfinal" aria-label="Reserve">
+ <img src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@fc4979bbafcd83df0f9ae9d95bc83a8530c3c61f/ny/img/fireworks.jpg" alt="" aria-hidden="true">
+ <canvas class="fwc" id="fw3" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <h2 data-i="fh2">Reserve your table now</h2>
+  <p data-i="fp">Free entry. 3,500 THB deposit, fully redeemable against your bill.</p>
+  <div class="ctas"><button class="btn btn-primary" data-open="book" data-i="rbtn">Reserve your table</button><a class="btn btn-ghost" href="https://wa.me/66935861777" rel="noopener" data-i="wa">Ask on WhatsApp</a></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><img src="https://cdn.jsdelivr.net/gh/saintkid13-pixel/cocoon-site-assets@fc4979bbafcd83df0f9ae9d95bc83a8530c3c61f/ny/img/logo.svg" alt="Cocoon Viewpoint Restaurant"><p data-i="ft">Thai and European kitchen at the best viewpoint on Koh Samui.</p></div>
+  <div><h4 data-i="fv">Visit</h4><p>33/67 Village No. 4, Ko Samui,<br>Surat Thani 84320</p><p><a href="https://maps.app.goo.gl/nNxoWgzobFKggucV9" rel="noopener">Google Maps</a></p></div>
+  <div><h4 data-i="fc">Contact</h4><p>+66 93 586 1777</p><p>cocoon.viewpoint@cocoonfamily.org</p><p><a href="https://wa.me/66935861777" rel="noopener">WhatsApp</a></p></div>
+  <div><h4 data-i="ff">Follow</h4><p><a href="https://www.instagram.com/cocoonviewpoint" rel="noopener">Instagram</a></p></div>
+ </div>
+</footer>
+
+<a class="wa" href="https://wa.me/66935861777" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.7-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200c0 1.300.9 2.500 1 2.700.1.200 1.800 2.800 4.400 3.900 1.600.7 2.300.8 3.100.7.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<div class="mbar"><button class="btn btn-primary" data-open="book" data-i="res">Reserve a table</button><a class="btn btn-ghost" href="https://wa.me/66935861777" rel="noopener">WhatsApp</a></div>
+
+<a id="rsvhook" href="#reservation" style="display:none" aria-hidden="true" tabindex="-1"></a>
+
+<script>(function(){
+ var T={"fr": {"navp": "La soirée", "navg": "Galerie", "navh": "Restaurant", "kick": "31 décembre · 21 h – 1 h", "h1": "Réveillon 2027", "sub": "Fêtez la nouvelle année au sommet !", "rbtn": "Réserver votre table", "dep": "Entrée libre · acompte de 3 500 THB, entièrement déductible", "c1": "Feux d'artifice à minuit", "c2": "Musique live", "c3": "Un cadeau pour chaque invité", "cdt": "Compte à rebours jusqu'à la fête du Nouvel An", "tdd": "Jours", "thh": "Heures", "tmm": "Minutes", "tss": "Secondes", "cdone": "Bonne année !", "evh": "Une soirée de magie et de fête", "f1t": "Entrée libre · acompte de 3 500 THB", "f1p": "Ni billet ni forfait. L'acompte de 3 500 THB est entièrement déduit de votre addition en plats et boissons.", "f2t": "Ambiance festive", "f2p": "Plongez dans un réveillon magique, plein d'énergie festive, de vues superbes et de moments inoubliables au Cocoon.", "f3t": "Musique live", "f3p": "Profitez de la soirée avec vos chansons de fêtes préférées, interprétées en direct par nos talentueux chanteurs.", "f4t": "Animateur pour enfants", "f4p": "Détendez-vous et fêtez tranquillement pendant que nos animateurs professionnels s'occupent de vos enfants. Activités de 21 h à 23 h 30.", "f5t": "Cadeaux souvenirs", "f5p": "Chaque invité recevra un cadeau spécial du Cocoon.", "f6t": "Show immersif", "f6p": "Faites partie de la fête. Les invités sont invités à participer et à devenir les stars du spectacle.", "f7t": "Feux d'artifice de minuit", "f7p": "À minuit, admirez les feux d'artifice de Samui illuminer le ciel nocturne.", "f8t": "Tirage au sort", "f8p": "Chaque invité aura une chance de gagner de superbes lots lors de notre tombola exclusive du Nouvel An.", "gh": "Un aperçu de la soirée", "gp": "Découvrez le décor, les plats de fête et les vues qui font du Cocoon le lieu idéal pour célébrer le Nouvel An. Ces images vous donnent un avant-goût de l'ambiance qui vous attend.", "fh2": "Réservez votre table dès maintenant", "fp": "Entrée libre. Acompte de 3 500 THB, entièrement déductible de l'addition.", "res": "Réserver une table", "wa": "Écrire sur WhatsApp", "book": "Réserver", "ft": "Cuisine thaïe et européenne au meilleur point de vue de Koh Samui.", "fv": "Nous trouver", "fc": "Contact", "ff": "Suivez-nous"}, "de": {"navp": "Der Abend", "navg": "Galerie", "navh": "Restaurant", "kick": "31. Dezember · 21 – 1 Uhr", "h1": "Silvester 2027", "sub": "Feiern Sie ganz oben!", "rbtn": "Tisch reservieren", "dep": "Freier Eintritt · 3.500 THB Anzahlung, voll anrechenbar", "c1": "Feuerwerk um Mitternacht", "c2": "Live-Musik", "c3": "Ein Geschenk für jeden Gast", "cdt": "Countdown bis zur Neujahrsfeier", "tdd": "Tage", "thh": "Stunden", "tmm": "Minuten", "tss": "Sekunden", "cdone": "Frohes neues Jahr!", "evh": "Ein Abend voller Magie und Feierlaune", "f1t": "Freier Eintritt · 3.500 THB Anzahlung", "f1p": "Es gibt weder Ticket noch Programmgebühr. Die Anzahlung von 3.500 THB wird vollständig auf Speisen und Getränke angerechnet.", "f2t": "Festliche Stimmung", "f2p": "Erleben Sie eine magische Silvesternacht voller festlicher Energie, schöner Ausblicke und unvergesslicher Momente im Cocoon.", "f3t": "Live-Musik", "f3p": "Genießen Sie den Abend mit Live-Auftritten Ihrer liebsten Festtagslieder, gesungen von unseren talentierten Sängern.", "f4t": "Kinderanimation", "f4p": "Entspannen und feiern Sie, während unsere professionellen Animateure Ihre Kleinen betreuen. Das Kinderprogramm läuft von 21 bis 23:30 Uhr.", "f5t": "Erinnerungsgeschenke", "f5p": "Jeder Gast erhält ein besonderes Geschenk vom Cocoon.", "f6t": "Immersive Show", "f6p": "Seien Sie Teil der Party. Die Gäste sind eingeladen mitzumachen und zu den Stars der Show zu werden.", "f7t": "Mitternachtsfeuerwerk", "f7p": "Um Mitternacht erleben Sie die Feuerwerke von Samui, die den Nachthimmel erleuchten.", "f8t": "Preisverlosung", "f8p": "Jeder Gast hat die Chance, bei unserer exklusiven Neujahrs-Tombola tolle Preise zu gewinnen.", "gh": "Ein Vorgeschmack auf die Nacht", "gp": "Entdecken Sie Dekor, festliche Gerichte und atemberaubende Ausblicke, die das Cocoon zum perfekten Ort für die Neujahrsfeier machen. Diese Bilder geben Ihnen einen Vorgeschmack auf die Atmosphäre.", "fh2": "Jetzt Tisch reservieren", "fp": "Freier Eintritt. 3.500 THB Anzahlung, voll auf Ihre Rechnung anrechenbar.", "res": "Tisch reservieren", "wa": "Per WhatsApp schreiben", "book": "Reservieren", "ft": "Thailändische und europäische Küche am schönsten Aussichtspunkt von Koh Samui.", "fv": "Besuch", "fc": "Kontakt", "ff": "Folgen Sie uns"}, "he": {"navp": "הערב", "navg": "גלריה", "navh": "המסעדה", "kick": "31 בדצמבר · מ-21:00 עד 01:00", "h1": "ליל סילבסטר 2027", "sub": "חוגגים בפסגה!", "rbtn": "הזמנת שולחן", "dep": "כניסה חופשית · פיקדון 3,500 באט, ניתן לניצול מלא", "c1": "זיקוקי חצות", "c2": "מוזיקה חיה", "c3": "מתנה לכל אורח", "cdt": "ספירה לאחור לחגיגת השנה החדשה", "tdd": "ימים", "thh": "שעות", "tmm": "דקות", "tss": "שניות", "cdone": "שנה אזרחית טובה!", "evh": "ערב של קסם וחגיגה", "f1t": "כניסה חופשית · פיקדון 3,500 באט", "f1p": "אין כרטיס ואין תשלום על התוכנית. פיקדון של 3,500 באט מנוצל במלואו על אוכל ושתייה.", "f2t": "אווירה חגיגית", "f2p": "היכנסו לליל סילבסטר קסום, מלא באנרגיה חגיגית, נופים יפים ורגעים בלתי נשכחים ב-Cocoon.", "f3t": "מוזיקה חיה", "f3p": "תיהנו מהערב עם הופעות חיות של שירי החג האהובים עליכם, בביצוע הזמרים המוכשרים שלנו.", "f4t": "אנימטור לילדים", "f4p": "תירגעו ותחגגו בזמן שהאנימטורים המקצועיים שלנו דואגים לקטנטנים. פעילות לילדים בין 21:00 ל-23:30.", "f5t": "מתנות בלתי נשכחות", "f5p": "כל אורח יקבל מתנה מיוחדת מ-Cocoon.", "f6t": "מופע אינטראקטיבי", "f6p": "היו חלק מהמסיבה. האורחים מוזמנים להצטרף ולהפוך לכוכבי המופע.", "f7t": "זיקוקי חצות", "f7p": "בחצות תיהנו ממראה עוצר נשימה של זיקוקי סמוי שמאירים את שמי הלילה.", "f8t": "הגרלת פרסים", "f8p": "כל אורח יקבל הזדמנות לזכות בפרסים מרגשים בהגרלת השנה החדשה הבלעדית שלנו.", "gh": "הצצה אל הלילה הקרוב", "gp": "גלו את העיצוב המרהיב, המנות החגיגיות והנופים עוצרי הנשימה שהופכים את Cocoon למקום המושלם לחגיגת השנה החדשה. התמונות האלה נותנות טעימה מהאווירה שמחכה לכם.", "fh2": "הזמינו שולחן עכשיו", "fp": "כניסה חופשית. פיקדון 3,500 באט, ניתן לניצול מלא על החשבון.", "res": "להזמנת שולחן", "wa": "כתבו לנו בוואטסאפ", "book": "הזמנה", "ft": "מטבח תאילנדי ואירופי בנקודת התצפית הטובה ביותר בקו סמוי.", "fv": "הגעה", "fc": "יצירת קשר", "ff": "עקבו אחרינו"}, "ru": {"navp": "Вечер", "navg": "Галерея", "navh": "Ресторан", "kick": "31 декабря · 21:00 – 01:00", "h1": "Новый год 2027", "sub": "Встречайте праздник на вершине!", "rbtn": "Забронировать стол", "dep": "Вход свободный · депозит 3 500 THB, полностью засчитывается", "c1": "Салют в полночь", "c2": "Живая музыка", "c3": "Подарок каждому гостю", "cdt": "До празднования Нового года осталось", "tdd": "Дней", "thh": "Часов", "tmm": "Минут", "tss": "Секунд", "cdone": "С Новым годом!", "evh": "Вечер магии и праздника", "f1t": "Вход свободный · депозит 3 500 THB", "f1p": "Билетов и платы за программу нет. Депозит 3 500 THB полностью засчитывается в счёт еды и напитков.", "f2t": "Праздничная атмосфера", "f2p": "Окунитесь в волшебную новогоднюю ночь: праздничная энергия, красивые виды и незабываемые моменты в Cocoon.", "f3t": "Живая музыка", "f3p": "Любимые новогодние песни вживую в исполнении наших талантливых вокалистов.", "f4t": "Детский аниматор", "f4p": "Отдыхайте и празднуйте, пока профессиональные аниматоры занимаются с малышами. Детская программа с 21:00 до 23:30.", "f5t": "Подарки на память", "f5p": "Каждый гость получит особый подарок от Cocoon.", "f6t": "Шоу с участием гостей", "f6p": "Станьте частью вечеринки: гостей пригласят поучаствовать и стать звёздами шоу.", "f7t": "Полуночный салют", "f7p": "В полночь над Самуи расцветут праздничные салюты и осветят ночное небо.", "f8t": "Розыгрыш призов", "f8p": "Каждый гость получит шанс выиграть призы в нашей эксклюзивной новогодней лотерее.", "gh": "Взгляд на предстоящую ночь", "gp": "Загляните в праздничный декор, новогодние блюда и захватывающие виды, которые делают Cocoon идеальным местом для встречи Нового года. Эти кадры дают почувствовать атмосферу, которая вас ждёт.", "fh2": "Забронируйте стол сейчас", "fp": "Вход свободный. Депозит 3 500 THB полностью засчитывается в счёт.", "res": "Забронировать стол", "wa": "Написать в WhatsApp", "book": "Забронировать", "ft": "Тайская и европейская кухня на лучшей смотровой точке Самуи.", "fv": "Как добраться", "fc": "Контакты", "ff": "Мы в соцсетях"}, "it": {"navp": "La serata", "navg": "Galleria", "navh": "Ristorante", "kick": "31 dicembre · 21:00 – 01:00", "h1": "Capodanno 2027", "sub": "Festeggia in cima!", "rbtn": "Prenota il tavolo", "dep": "Ingresso gratuito · caparra di 3.500 THB, interamente scalata", "c1": "Fuochi d'artificio a mezzanotte", "c2": "Musica dal vivo", "c3": "Un regalo per ogni ospite", "cdt": "Conto alla rovescia per la festa di Capodanno", "tdd": "Giorni", "thh": "Ore", "tmm": "Minuti", "tss": "Secondi", "cdone": "Buon anno!", "evh": "Una serata di magia e festa", "f1t": "Ingresso gratuito · caparra di 3.500 THB", "f1p": "Nessun biglietto né quota per il programma. La caparra di 3.500 THB viene interamente scalata da cibo e bevande.", "f2t": "Atmosfera di festa", "f2p": "Entra in una magica notte di Capodanno piena di energia festosa, viste bellissime e momenti indimenticabili al Cocoon.", "f3t": "Musica dal vivo", "f3p": "Goditi la serata con esibizioni dal vivo dei tuoi brani natalizi preferiti, cantati dai nostri talentuosi vocalist.", "f4t": "Animatore per bambini", "f4p": "Rilassati e festeggia mentre i nostri animatori professionisti si occupano dei più piccoli. Attività per bambini dalle 21:00 alle 23:30.", "f5t": "Regali da ricordare", "f5p": "Ogni ospite riceverà un regalo speciale dal Cocoon.", "f6t": "Show immersivo", "f6p": "Sii parte della festa. Gli ospiti saranno invitati a partecipare e a diventare le star dello spettacolo.", "f7t": "Fuochi d'artificio di mezzanotte", "f7p": "A mezzanotte ammira i fuochi d'artificio di Samui che illuminano il cielo notturno.", "f8t": "Estrazione premi", "f8p": "Ogni ospite avrà la possibilità di vincere premi entusiasmanti nella nostra esclusiva lotteria di Capodanno.", "gh": "Un assaggio della notte che verrà", "gp": "Scopri le decorazioni, i piatti di festa e le viste spettacolari che rendono il Cocoon il posto perfetto per festeggiare il Capodanno. Queste immagini ti danno un assaggio dell'atmosfera che ti aspetta.", "fh2": "Prenota ora il tuo tavolo", "fp": "Ingresso gratuito. Caparra di 3.500 THB interamente scalata dal conto.", "res": "Prenota un tavolo", "wa": "Scrivici su WhatsApp", "book": "Prenota", "ft": "Cucina thailandese ed europea nel miglior punto panoramico di Koh Samui.", "fv": "Dove siamo", "fc": "Contatti", "ff": "Seguici"}, "es": {"navp": "La noche", "navg": "Galería", "navh": "Restaurante", "kick": "31 de diciembre · 21:00 – 01:00", "h1": "Nochevieja 2027", "sub": "¡Celebra en lo más alto!", "rbtn": "Reservar mesa", "dep": "Entrada libre · depósito de 3.500 THB, totalmente canjeable", "c1": "Fuegos artificiales a medianoche", "c2": "Música en vivo", "c3": "Un regalo para cada invitado", "cdt": "Cuenta atrás para la fiesta de Año Nuevo", "tdd": "Días", "thh": "Horas", "tmm": "Minutos", "tss": "Segundos", "cdone": "¡Feliz Año Nuevo!", "evh": "Una noche de magia y celebración", "f1t": "Entrada libre · depósito de 3.500 THB", "f1p": "No hay entrada ni coste por el programa. El depósito de 3.500 THB se canjea íntegramente en comida y bebidas.", "f2t": "Ambiente festivo", "f2p": "Entra en una mágica Nochevieja llena de energía festiva, vistas preciosas y momentos inolvidables en Cocoon.", "f3t": "Música en vivo", "f3p": "Disfruta de la noche con actuaciones en directo de tus canciones navideñas favoritas, interpretadas por nuestros talentosos vocalistas.", "f4t": "Animador infantil", "f4p": "Relájate y celebra mientras nuestros animadores profesionales cuidan de los más pequeños. Actividades infantiles de 21:00 a 23:30.", "f5t": "Regalos para recordar", "f5p": "Cada invitado recibirá un regalo especial de Cocoon.", "f6t": "Espectáculo inmersivo", "f6p": "Sé parte de la fiesta. Los invitados podrán participar y convertirse en las estrellas del espectáculo.", "f7t": "Fuegos artificiales de medianoche", "f7p": "A medianoche, contempla cómo los fuegos artificiales de Samui iluminan el cielo nocturno.", "f8t": "Sorteo de premios", "f8p": "Cada invitado tendrá la oportunidad de ganar premios increíbles en nuestro exclusivo sorteo de Año Nuevo.", "gh": "Un adelanto de la noche que viene", "gp": "Descubre la decoración, los platos festivos y las vistas espectaculares que hacen de Cocoon el lugar perfecto para celebrar el Año Nuevo. Estas imágenes te dan una muestra del ambiente que te espera.", "fh2": "Reserva tu mesa ahora", "fp": "Entrada libre. Depósito de 3.500 THB, totalmente canjeable en la cuenta.", "res": "Reservar una mesa", "wa": "Escríbenos por WhatsApp", "book": "Reservar", "ft": "Cocina tailandesa y europea en el mejor mirador de Koh Samui.", "fv": "Visítanos", "fc": "Contacto", "ff": "Síguenos"}, "zh": {"navp": "夜晚", "navg": "图库", "navh": "餐厅", "kick": "12月31日 · 21:00 – 01:00", "h1": "2027 跨年夜", "sub": "在高处迎接新年！", "rbtn": "预订餐位", "dep": "免费入场 · 3,500 泰铢订金，可全额抵扣消费", "c1": "午夜烟花", "c2": "现场音乐", "c3": "每位宾客都有礼物", "cdt": "距离新年庆典还有", "tdd": "天", "thh": "小时", "tmm": "分钟", "tss": "秒", "cdone": "新年快乐！", "evh": "一场充满魔法与欢庆的夜晚", "f1t": "免费入场 · 3,500 泰铢订金", "f1p": "无需门票，也没有活动费用。3,500 泰铢订金可全额抵扣餐饮消费。", "f2t": "节日氛围", "f2p": "走进魔幻的跨年夜，在 Cocoon 感受节日的活力、绝美的景色和难忘的时刻。", "f3t": "现场音乐", "f3p": "我们才华横溢的歌手将现场演唱您喜爱的节日歌曲，陪您度过美好夜晚。", "f4t": "儿童活动", "f4p": "您可以放松庆祝，专业的儿童活动老师会照看小朋友。儿童活动时间为 21:00 至 23:30。", "f5t": "难忘的礼物", "f5p": "每位宾客都会收到 Cocoon 准备的特别礼物。", "f6t": "沉浸式表演", "f6p": "成为派对的一部分。我们邀请宾客加入互动，成为演出的主角。", "f7t": "午夜烟花", "f7p": "午夜时分，欣赏苏梅岛烟花点亮夜空的壮丽景象。", "f8t": "抽奖活动", "f8p": "每位宾客都有机会在我们专属的新年抽奖中赢取精美奖品。", "gh": "提前感受这个夜晚", "gp": "欣赏迷人的装饰、节日美食和壮丽的景色，这些让 Cocoon 成为跨年庆祝的理想之地。这些照片让您提前感受那里的氛围。", "fh2": "立即预订餐位", "fp": "免费入场。3,500 泰铢订金可全额抵扣账单。", "res": "预订餐位", "wa": "WhatsApp 咨询", "book": "预订", "ft": "苏梅岛最佳观景点的泰式与欧式料理。", "fv": "到访", "fc": "联系", "ff": "关注我们"}, "hi": {"navp": "शाम", "navg": "गैलरी", "navh": "रेस्टोरेंट", "kick": "31 दिसंबर · रात 9 बजे – 1 बजे", "h1": "न्यू ईयर ईव 2027", "sub": "ऊँचाई पर मनाइए जश्न!", "rbtn": "टेबल बुक करें", "dep": "प्रवेश निःशुल्क · 3,500 THB डिपॉज़िट, पूरी तरह समायोज्य", "c1": "आधी रात की आतिशबाज़ी", "c2": "लाइव म्यूज़िक", "c3": "हर मेहमान के लिए उपहार", "cdt": "नए साल के जश्न में बाकी समय", "tdd": "दिन", "thh": "घंटे", "tmm": "मिनट", "tss": "सेकंड", "cdone": "नया साल मुबारक!", "evh": "जादू और जश्न से भरी एक शाम", "f1t": "प्रवेश निःशुल्क · 3,500 THB डिपॉज़िट", "f1p": "कोई टिकट या प्रोग्राम शुल्क नहीं है। 3,500 THB का डिपॉज़िट खाने और पेय के बिल में पूरा समायोजित हो जाता है।", "f2t": "उत्सव का माहौल", "f2p": "Cocoon में उत्सव की ऊर्जा, सुंदर नज़ारों और यादगार पलों से भरी जादुई न्यू ईयर ईव में कदम रखिए।", "f3t": "लाइव म्यूज़िक", "f3p": "हमारे प्रतिभाशाली गायकों की आवाज़ में अपने पसंदीदा हॉलिडे गानों की लाइव प्रस्तुति के साथ शाम का आनंद लीजिए।", "f4t": "बच्चों के लिए एनिमेटर", "f4p": "आप आराम से जश्न मनाइए, हमारे पेशेवर एनिमेटर आपके नन्हे मेहमानों का ध्यान रखेंगे। बच्चों की गतिविधियाँ रात 9 से 11:30 बजे तक चलती हैं।", "f5t": "यादगार उपहार", "f5p": "हर मेहमान को Cocoon की ओर से एक ख़ास उपहार मिलेगा।", "f6t": "इमर्सिव शो", "f6p": "पार्टी का हिस्सा बनिए। मेहमानों को शामिल होने और शो के सितारे बनने का न्योता दिया जाएगा।", "f7t": "आधी रात की आतिशबाज़ी", "f7p": "आधी रात को समुई की आतिशबाज़ी से जगमगाते रात के आसमान का शानदार नज़ारा देखिए।", "f8t": "इनामों का लकी ड्रॉ", "f8p": "हर मेहमान को हमारे ख़ास न्यू ईयर लकी ड्रॉ में शानदार इनाम जीतने का मौका मिलेगा।", "gh": "आने वाली रात की एक झलक", "gp": "सजावट, उत्सव के व्यंजन और शानदार नज़ारे देखिए, जो Cocoon को नए साल के जश्न की सबसे अच्छी जगह बनाते हैं। ये तस्वीरें आपको वहाँ के माहौल की झलक देती हैं।", "fh2": "अभी अपनी टेबल बुक करें", "fp": "प्रवेश निःशुल्क। 3,500 THB का डिपॉज़िट बिल में पूरा समायोजित होगा।", "res": "टेबल बुक करें", "wa": "WhatsApp पर पूछें", "book": "बुक करें", "ft": "को समुई के सबसे सुंदर व्यू-पॉइंट पर थाई और यूरोपीय किचन।", "fv": "आइए", "fc": "संपर्क", "ff": "हमें फ़ॉलो करें"}, "ar": {"navp": "السهرة", "navg": "المعرض", "navh": "المطعم", "kick": "31 ديسمبر · 9 مساءً – 1 صباحًا", "h1": "ليلة رأس السنة 2027", "sub": "احتفلوا في القمة!", "rbtn": "احجز طاولتك", "dep": "دخول مجاني · عربون 3,500 بات يُخصم بالكامل", "c1": "ألعاب نارية عند منتصف الليل", "c2": "موسيقى حية", "c3": "هدية لكل ضيف", "cdt": "العدّ التنازلي لاحتفال رأس السنة", "tdd": "أيام", "thh": "ساعات", "tmm": "دقائق", "tss": "ثوانٍ", "cdone": "كل عام وأنتم بخير!", "evh": "أمسية من السحر والاحتفال", "f1t": "دخول مجاني · عربون 3,500 بات", "f1p": "لا توجد تذاكر ولا رسوم للبرنامج. عربون 3,500 بات يُخصم بالكامل من قيمة الطعام والمشروبات.", "f2t": "أجواء احتفالية", "f2p": "ادخلوا ليلة رأس سنة ساحرة مليئة بالطاقة الاحتفالية والإطلالات الجميلة واللحظات التي لا تُنسى في Cocoon.", "f3t": "موسيقى حية", "f3p": "استمتعوا بالأمسية مع عروض حية لأغاني الأعياد المفضلة لديكم يقدمها مطربونا الموهوبون.", "f4t": "مُنشّط للأطفال", "f4p": "استرخوا واحتفلوا بينما يعتني منشّطونا المحترفون بصغاركم. تستمر أنشطة الأطفال من 9 مساءً حتى 11:30 مساءً.", "f5t": "هدايا لا تُنسى", "f5p": "سيحصل كل ضيف على هدية خاصة من Cocoon.", "f6t": "عرض تفاعلي", "f6p": "كونوا جزءًا من الحفل. سندعو الضيوف للمشاركة وليكونوا نجوم العرض.", "f7t": "ألعاب نارية منتصف الليل", "f7p": "عند منتصف الليل، شاهدوا إطلالة خلابة على الألعاب النارية في ساموي وهي تضيء سماء الليل.", "f8t": "سحب على الجوائز", "f8p": "سيحصل كل ضيف على فرصة للفوز بجوائز مميزة في سحب رأس السنة الحصري لدينا.", "gh": "لمحة عن الليلة القادمة", "gp": "اكتشفوا الديكور الساحر والأطباق الاحتفالية والإطلالات الخلابة التي تجعل Cocoon المكان المثالي للاحتفال برأس السنة. ستمنحكم هذه الصور فكرة عن الأجواء التي تنتظركم.", "fh2": "احجزوا طاولتكم الآن", "fp": "دخول مجاني. عربون 3,500 بات يُخصم بالكامل من الفاتورة.", "res": "احجز طاولة", "wa": "اسأل عبر واتساب", "book": "احجز", "ft": "مطبخ تايلندي وأوروبي في أفضل نقطة إطلالة في كو ساموي.", "fv": "زيارتنا", "fc": "التواصل", "ff": "تابعونا"}};
+ var en={},sel=document.getElementById('lang'),els=document.querySelectorAll('[data-i]'),RTL={he:1,ar:1};
+ function ft(e){if(e.children.length){var n=e.firstChild;while(n&&n.nodeType!==3)n=n.nextSibling;return n}return null}
+ function gt(e){var n=ft(e);return e.children.length?(n?n.data:''):e.textContent}
+ function pt(e,v){if(e.children.length){var n=ft(e);if(n)n.data=v}else e.textContent=v}
+ Array.prototype.forEach.call(els,function(e){var k=e.getAttribute('data-i');if(!(k in en))en[k]=gt(e)});
+ function set(l){var d=l==='en'?en:T[l];document.documentElement.lang=l;document.documentElement.dir=RTL[l]?'rtl':'ltr';
+  Array.prototype.forEach.call(els,function(e){var k=e.getAttribute('data-i');pt(e,(d[k]!==undefined?d[k]:en[k]))})}
+ sel.addEventListener('change',function(){set(sel.value)});
+
+ /* drawer */
+ var dr=document.getElementById('drawer'),bg=document.getElementById('burger');
+ function setD(o){dr.classList.toggle('open',o);bg.setAttribute('aria-expanded',o?'true':'false')}
+ bg.addEventListener('click',function(){setD(true)});
+ document.getElementById('dclose').addEventListener('click',function(){setD(false)});
+ Array.prototype.forEach.call(dr.querySelectorAll('a'),function(a){a.addEventListener('click',function(){setD(false)})});
+
+ /* booking: open the existing Tilda reservation popup (form with the deposit) */
+ var hook=document.getElementById('rsvhook');
+ Array.prototype.forEach.call(document.querySelectorAll('[data-open="book"]'),function(b){b.addEventListener('click',function(e){e.preventDefault();hook.click()})});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')setD(false)});
+ try{document.body.classList.add('ny','nopromo')}catch(e){}
+
+ /* countdown to midnight, 1 January 2027, Bangkok time (as on the current page) */
+ var TARGET=new Date('2027-01-01T00:00:00+07:00').getTime(),cw=document.getElementById('countdown');
+ var eD=document.getElementById('cdD'),eH=document.getElementById('cdH'),eM=document.getElementById('cdM'),eS=document.getElementById('cdS');
+ function p2(n){return n<10?'0'+n:''+n}
+ function tick(){
+  var d=Math.floor((TARGET-Date.now())/1000);
+  if(d<=0){cw.classList.add('done');return false}
+  eD.textContent=p2(Math.floor(d/86400));eH.textContent=p2(Math.floor(d%86400/3600));eM.textContent=p2(Math.floor(d%3600/60));eS.textContent=p2(d%60);
+  return true;
+ }
+ if(tick()){var iv=setInterval(function(){if(!tick())clearInterval(iv)},1000)}
+
+ /* fireworks on canvas, in the brand palette; runs only while visible */
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var COLS=['#BDA779','#FDFBF5','#E9D3A0','#F2B27A','#D9A25F','#FFF1C9'];
+ function FW(cv,rate,scale){
+  var ctx=cv.getContext('2d'),W=0,H=0,dpr=1,rk=[],pa=[],run=false,last=0,cool=0.3;
+  function size(){dpr=Math.min(window.devicePixelRatio||1,2);var r=cv.getBoundingClientRect();W=cv.width=Math.max(1,Math.round(r.width*dpr));H=cv.height=Math.max(1,Math.round(r.height*dpr))}
+  function launch(){var x=W*(.1+Math.random()*.8),ty=H*(.1+Math.random()*.42);rk.push({x:x,y:H*1.02,vx:(Math.random()-.5)*W*.03,ty:ty,v:H*(.55+Math.random()*.2),c:COLS[Math.random()*COLS.length|0]})}
+  function boom(x,y,c){
+   var n=Math.round((46+Math.random()*34)*scale),ring=Math.random()<.5,base=(150+Math.random()*190)*dpr*scale,c2=COLS[Math.random()*COLS.length|0];
+   for(var i=0;i<n;i++){var a=Math.PI*2*i/n+Math.random()*.2,s=base*(ring?.88+Math.random()*.12:.25+Math.random()*.75);
+    pa.push({x:x,y:y,px:x,py:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:0,m:1.1+Math.random()*.9,c:(i%3===0?c2:c),w:(1+Math.random()*1.4)*dpr})}
+  }
+  function frame(t){
+   if(!run)return;
+   var dt=Math.min(.05,(t-last)/1000||.016);last=t;
+   ctx.globalCompositeOperation='destination-out';ctx.fillStyle='rgba(0,0,0,'+(1-Math.pow(.02,dt))+')';ctx.fillRect(0,0,W,H);
+   ctx.globalCompositeOperation='lighter';
+   cool-=dt;if(cool<=0){launch();cool=rate*(.6+Math.random()*.9)}
+   for(var i=rk.length-1;i>=0;i--){var r=rk[i];r.px=r.x;r.py=r.y;r.y-=r.v*dt;r.x+=r.vx*dt;
+    ctx.strokeStyle=r.c;ctx.globalAlpha=.8;ctx.lineWidth=1.6*dpr;ctx.beginPath();ctx.moveTo(r.px,r.py);ctx.lineTo(r.x,r.y);ctx.stroke();
+    if(r.y<=r.ty){boom(r.x,r.y,r.c);rk.splice(i,1)}}
+   for(var j=pa.length-1;j>=0;j--){var p=pa[j];p.l+=dt;if(p.l>=p.m){pa.splice(j,1);continue}
+    p.px=p.x;p.py=p.y;p.vx*=Math.pow(.18,dt);p.vy=p.vy*Math.pow(.18,dt)+120*dpr*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+    var f=1-p.l/p.m;ctx.globalAlpha=f*f;ctx.strokeStyle=p.c;ctx.lineWidth=p.w*(.5+f*.5);ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke()}
+   ctx.globalAlpha=1;requestAnimationFrame(frame);
+  }
+  function start(){if(run||reduce)return;run=true;last=performance.now();requestAnimationFrame(frame)}
+  function stop(){run=false}
+  size();window.addEventListener('resize',size);
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?start():stop()})},{threshold:.05}).observe(cv)}else start();
+  document.addEventListener('visibilitychange',function(){if(document.hidden)stop()});
+  return {start:start,stop:stop};
+ }
+ var mob=window.matchMedia&&matchMedia('(max-width:700px)').matches;
+ var fx=[FW(document.getElementById('fw1'),1.15,mob?.7:1),FW(document.getElementById('fw2'),1.6,mob?.6:.8),FW(document.getElementById('fw3'),1.4,mob?.6:.8)];
+ window.__fx=fx;
+})();
+</script>
+<!-- /CC ny v1 -->
