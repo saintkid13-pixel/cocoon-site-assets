@@ -615,6 +615,38 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=hi] h1,html[lang=hi
 })();
 </script>
 <script>
+/* CC analytics: GA4 events for the booking funnel (uses the site's existing gtag) */
+(function(){
+ function ev(n,p){try{if(window.gtag)window.gtag('event',n,p||{})}catch(e){}}
+ function nm(s){if(!s)return 'page';if(s.id)return s.id;var c=s.classList;if(c.contains('hero'))return 'hero';if(c.contains('final'))return 'final';if(c.contains('trust'))return 'trust';if(c.contains('inv'))return 'investors';if(c.contains('wa'))return 'floating_whatsapp';return s.tagName.toLowerCase()}
+ function loc(el){return nm(el.closest('#hdr,#drawer,#ov,#promo,section,footer,.wa'))}
+ document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('a,button');if(!t)return;
+  var l=loc(t),h=t.getAttribute('href')||'';
+  if(t.getAttribute('data-open')==='book')ev('reserve_click',{cta_location:l});
+  else if(t.id==='rpopen')ev('reserve_fallback_click',{cta_location:l});
+  else if(/wa\.me/i.test(h))ev('whatsapp_click',{cta_location:l});
+  else if(/^tel:/i.test(h))ev('phone_click',{cta_location:l});
+  else if(/^mailto:/i.test(h))ev('email_click',{cta_location:l,email_target:/tam@/i.test(h)?'careers':(/marketing@/i.test(h)?'marketing':'main')});
+  else if(/maps\.app|google\.[a-z.]+\/maps/i.test(h))ev('map_click',{cta_location:l});
+  else if(/new_2027/i.test(h))ev('ny_page_click',{cta_location:l});
+  else if(/\/invest/i.test(h))ev('invest_click',{cta_location:l});
+ },true);
+ var bar=document.getElementById('bar');
+ if(bar)bar.addEventListener('submit',function(){ev('reserve_availability_check',{cta_location:'hero'})},true);
+ var ov=document.getElementById('ov');
+ if(ov&&window.MutationObserver){var was=false;new MutationObserver(function(){var on=ov.classList.contains('open');if(on&&!was)ev('reserve_widget_open',{});was=on}).observe(ov,{attributes:true,attributeFilter:['class']})}
+ var lg=document.getElementById('lang');
+ if(lg)lg.addEventListener('change',function(){ev('language_change',{language:lg.value})});
+ var pc=document.getElementById('pclose');
+ if(pc)pc.addEventListener('click',function(){ev('promo_close',{})});
+ if(window.IntersectionObserver){
+  var seen={},io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var n=nm(x.target);if(!seen[n]){seen[n]=1;ev('section_view',{section_id:n})}}})},{threshold:0.35});
+  Array.prototype.forEach.call(document.querySelectorAll('section'),function(s){io.observe(s)});
+ }
+})();
+</script>
+<script>
 (function(){var p=document.getElementById('promo'),c=document.getElementById('pclose');c.addEventListener('click',function(){p.classList.add('off');document.body.classList.add('nopromo')})})();
 </script>
 <script>
