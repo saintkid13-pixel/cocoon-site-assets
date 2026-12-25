@@ -569,4 +569,37 @@ html[lang=zh] .sec h2,html[lang=zh] .final h2{max-width:none}
  window.__fx=fx;
 })();
 </script>
+<script>
+/* CC analytics: New Year 2027 reservation form -> GA4 event ny2027_reserve_submit + hidden source fields */
+(function(){
+ var RESTAURANT=/luna/i.test(location.hostname)?'luna':'cocoon';
+ function ev(n,p){try{if(window.gtag)window.gtag('event',n,p||{})}catch(e){}}
+ var last={};
+ document.addEventListener('tildaform:aftersuccess',function(e){
+  var f=e.target||{},id=f.id||'form',now=Date.now();
+  if(last[id]&&now-last[id]<4000)return;last[id]=now;
+  ev('ny2027_reserve_submit',{restaurant:RESTAURANT,form_id:id});
+ });
+ function qp(n){try{return new URLSearchParams(location.search).get(n)||''}catch(e){return ''}}
+ function ck(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));try{return m?decodeURIComponent(m[1]):''}catch(e){return ''}}
+ var saved={};try{saved=JSON.parse(ck('cc_src')||'{}')||{}}catch(e){saved={}}
+ ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid'].forEach(function(k){var v=qp(k);if(v)saved[k]=v});
+ if(!saved.landing)saved.landing=location.pathname;
+ if(!saved.referrer&&document.referrer)saved.referrer=document.referrer;
+ try{document.cookie='cc_src='+encodeURIComponent(JSON.stringify(saved))+';path=/;max-age=2592000;SameSite=Lax'}catch(e){}
+ var FIELDS={src_utm_source:saved.utm_source,src_utm_medium:saved.utm_medium,src_utm_campaign:saved.utm_campaign,src_utm_term:saved.utm_term,src_utm_content:saved.utm_content,src_gclid:saved.gclid,src_landing:saved.landing,src_referrer:saved.referrer,src_restaurant:RESTAURANT};
+ function fill(){
+  Array.prototype.forEach.call(document.querySelectorAll('form.t-form,form.js-form-proccess'),function(f){
+   Object.keys(FIELDS).forEach(function(k){
+    var i=f.querySelector('input[name="'+k+'"]');
+    if(!i){i=document.createElement('input');i.type='hidden';i.name=k;f.appendChild(i)}
+    i.value=FIELDS[k]||'';
+   });
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fill);else fill();
+ setTimeout(fill,1500);setTimeout(fill,5000);
+ document.addEventListener('focusin',function(e){if(e.target&&e.target.closest&&e.target.closest('form'))fill()},true);
+})();
+</script>
 <!-- /CC ny v1 -->
